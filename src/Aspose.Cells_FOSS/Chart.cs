@@ -1,6 +1,7 @@
+using Aspose.Cells_FOSS;
 using Aspose.Cells_FOSS.Core;
 
-namespace Aspose.Cells_FOSS
+namespace Aspose.Cells_FOSS.Charts
 {
     /// <summary>
     /// Represents a chart embedded in a worksheet.
@@ -41,6 +42,15 @@ namespace Aspose.Cells_FOSS
         internal Chart(ChartModel model)
         {
             _model = model;
+        }
+
+        /// <summary>
+        /// Коллекция серий данных диаграммы (аналог Aspose.Cells NSeries).
+        /// Позволяет перенаправить серии на фактический диапазон данных.
+        /// </summary>
+        public SeriesCollection NSeries
+        {
+            get { return new SeriesCollection(_model); }
         }
 
         /// <summary>Gets the chart display name.</summary>

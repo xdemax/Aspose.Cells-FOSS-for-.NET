@@ -1,6 +1,7 @@
+using Aspose.Cells_FOSS;
 using Aspose.Cells_FOSS.Core;
 
-namespace Aspose.Cells_FOSS
+namespace Aspose.Cells_FOSS.Charts
 {
     /// <summary>
     /// Represents collection of charts on a worksheet.
@@ -52,6 +53,30 @@ namespace Aspose.Cells_FOSS
                 }
 
                 return new Chart(_model.Charts[index]);
+            }
+        }
+
+        /// <summary>
+        /// Диаграмма по имени. Если имя не найдено — исключение со списком
+        /// доступных имён: молча вернуть null значило бы скрыть ошибку.
+        /// </summary>
+        public Chart this[string name]
+        {
+            get
+            {
+                if (name == null) throw new System.ArgumentNullException("name");
+
+                foreach (var chart in _model.Charts)
+                {
+                    if (string.Equals(chart.Name, name, System.StringComparison.OrdinalIgnoreCase))
+                    {
+                        return new Chart(chart);
+                    }
+                }
+
+                var available = string.Join(", ", _model.Charts.ConvertAll(c => "'" + c.Name + "'").ToArray());
+                throw new CellsException(
+                    "Chart '" + name + "' was not found. The worksheet contains: [" + available + "].");
             }
         }
 

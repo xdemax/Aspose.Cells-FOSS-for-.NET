@@ -34,7 +34,7 @@ namespace Aspose.Cells_FOSS
         private readonly ListObjectCollection _listObjects;
         private readonly PictureCollection _pictures;
         private readonly ShapeCollection _shapes;
-        private readonly ChartCollection _charts;
+        private readonly Charts.ChartCollection _charts;
         private readonly CommentCollection _comments;
 
         internal Worksheet(Workbook workbook, WorksheetModel model)
@@ -51,7 +51,7 @@ namespace Aspose.Cells_FOSS
             _listObjects = new ListObjectCollection(model);
             _pictures = new PictureCollection(model);
             _shapes = new ShapeCollection(model);
-            _charts = new ChartCollection(model);
+            _charts = new Charts.ChartCollection(model);
             _comments = new CommentCollection(model.Comments);
         }
 
@@ -449,7 +449,7 @@ namespace Aspose.Cells_FOSS
         /// <summary>
         /// Gets the collection of charts on this worksheet.
         /// </summary>
-        public ChartCollection Charts
+        public Charts.ChartCollection Charts
         {
             get
             {
