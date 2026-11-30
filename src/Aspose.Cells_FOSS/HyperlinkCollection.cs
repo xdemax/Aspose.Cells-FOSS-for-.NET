@@ -215,7 +215,7 @@ namespace Aspose.Cells_FOSS
             }
             else
             {
-                if (string.IsNullOrWhiteSpace(cellName))
+                if (Compat.TextCompat.IsNullOrWhiteSpace(cellName))
                 {
                     throw new CellsException("Hyperlink anchor must be a valid cell reference.");
                 }
@@ -253,7 +253,7 @@ namespace Aspose.Cells_FOSS
 
         private static void AssignAddress(HyperlinkModel model, string address)
         {
-            if (string.IsNullOrWhiteSpace(address))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(address))
             {
                 throw new CellsException("Hyperlink address must be non-empty.");
             }

@@ -208,7 +208,7 @@ namespace Aspose.Cells_FOSS
             return new XDocument(new XDeclaration("1.0", "utf-8", "yes"), relationships);
         }
 
-        internal static IReadOnlyDictionary<string, string> LoadWorksheetTableTargets(ZipArchive archive, string worksheetUri)
+        internal static IDictionary<string, string> LoadWorksheetTableTargets(ZipArchive archive, string worksheetUri)
         {
             var relsUri = GetWorksheetRelsUri(worksheetUri);
             var entry = GetEntry(archive, relsUri);
@@ -411,7 +411,7 @@ namespace Aspose.Cells_FOSS
             endRow = 0;
             endColumn = 0;
 
-            if (string.IsNullOrWhiteSpace(tableRef))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(tableRef))
             {
                 return false;
             }

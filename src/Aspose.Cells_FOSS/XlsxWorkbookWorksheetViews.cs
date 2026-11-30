@@ -69,12 +69,12 @@ namespace Aspose.Cells_FOSS
                 sheetView.SetAttributeValue("zoomScale", worksheet.View.ZoomScale);
             }
 
-            if (!string.IsNullOrWhiteSpace(worksheet.View.ViewType))
+            if (!Compat.TextCompat.IsNullOrWhiteSpace(worksheet.View.ViewType))
             {
                 sheetView.SetAttributeValue("view", worksheet.View.ViewType);
             }
 
-            if (!string.IsNullOrWhiteSpace(worksheet.View.TopLeftCell))
+            if (!Compat.TextCompat.IsNullOrWhiteSpace(worksheet.View.TopLeftCell))
             {
                 sheetView.SetAttributeValue("topLeftCell", worksheet.View.TopLeftCell);
             }
@@ -127,11 +127,11 @@ namespace Aspose.Cells_FOSS
                 && view.ShowZeros
                 && !view.RightToLeft
                 && view.ZoomScale == 100
-                && string.IsNullOrWhiteSpace(view.ViewType)
-                && string.IsNullOrWhiteSpace(view.TopLeftCell)
+                && Compat.TextCompat.IsNullOrWhiteSpace(view.ViewType)
+                && Compat.TextCompat.IsNullOrWhiteSpace(view.TopLeftCell)
                 && !view.TabSelected
-                && string.IsNullOrWhiteSpace(view.SelectionActiveCell)
-                && string.IsNullOrWhiteSpace(view.SelectionSqref);
+                && Compat.TextCompat.IsNullOrWhiteSpace(view.SelectionActiveCell)
+                && Compat.TextCompat.IsNullOrWhiteSpace(view.SelectionSqref);
         }
 
         private static void LoadTabColor(WorksheetModel worksheetModel, XElement sheetPropertiesElement, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
@@ -202,18 +202,18 @@ namespace Aspose.Cells_FOSS
 
         private static XElement BuildSelectionElement(WorksheetViewModel view)
         {
-            if (string.IsNullOrWhiteSpace(view.SelectionActiveCell) && string.IsNullOrWhiteSpace(view.SelectionSqref))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(view.SelectionActiveCell) && Compat.TextCompat.IsNullOrWhiteSpace(view.SelectionSqref))
             {
                 return null;
             }
 
             var selection = new XElement(MainNs + "selection");
-            if (!string.IsNullOrWhiteSpace(view.SelectionActiveCell))
+            if (!Compat.TextCompat.IsNullOrWhiteSpace(view.SelectionActiveCell))
             {
                 selection.SetAttributeValue("activeCell", view.SelectionActiveCell);
             }
 
-            if (!string.IsNullOrWhiteSpace(view.SelectionSqref))
+            if (!Compat.TextCompat.IsNullOrWhiteSpace(view.SelectionSqref))
             {
                 selection.SetAttributeValue("sqref", view.SelectionSqref);
             }

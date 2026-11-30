@@ -21,7 +21,7 @@ namespace Aspose.Cells_FOSS
         /// <param name="differentialStyleIndices">The differential style indices.</param>
         /// <param name="differentialFormatCount">The differential format count.</param>
         /// <param name="hasStyles">The has styles.</param>
-        public StylesheetSaveContext(XDocument document, IReadOnlyDictionary<string, int> styleIndices, IReadOnlyDictionary<string, int> differentialStyleIndices, int differentialFormatCount, bool hasStyles)
+        public StylesheetSaveContext(XDocument document, IDictionary<string, int> styleIndices, IDictionary<string, int> differentialStyleIndices, int differentialFormatCount, bool hasStyles)
         {
             Document = document;
             _styleIndices = styleIndices;
@@ -30,8 +30,8 @@ namespace Aspose.Cells_FOSS
             HasStyles = hasStyles;
         }
 
-        private readonly IReadOnlyDictionary<string, int> _styleIndices;
-        private readonly IReadOnlyDictionary<string, int> _differentialStyleIndices;
+        private readonly IDictionary<string, int> _styleIndices;
+        private readonly IDictionary<string, int> _differentialStyleIndices;
         /// <summary>
         /// Gets the document.
         /// </summary>

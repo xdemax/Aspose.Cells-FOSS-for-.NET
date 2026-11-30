@@ -191,7 +191,7 @@ namespace Aspose.Cells_FOSS
             return left.Key.ColumnIndex.CompareTo(right.Key.ColumnIndex);
         }
 
-        private static List<XElement> BuildColumnElements(IReadOnlyList<ColumnRangeModel> columns, StylesheetSaveContext stylesheet)
+        private static List<XElement> BuildColumnElements(IList<ColumnRangeModel> columns, StylesheetSaveContext stylesheet)
         {
             var columnElements = new List<XElement>(columns.Count);
             for (var index = 0; index < columns.Count; index++)
@@ -202,7 +202,7 @@ namespace Aspose.Cells_FOSS
             return columnElements;
         }
 
-        private static List<KeyValuePair<CellAddress, CellRecord>> GetRowCells(IReadOnlyList<KeyValuePair<CellAddress, CellRecord>> persistedCells, int rowIndex, ref int startIndex)
+        private static List<KeyValuePair<CellAddress, CellRecord>> GetRowCells(IList<KeyValuePair<CellAddress, CellRecord>> persistedCells, int rowIndex, ref int startIndex)
         {
             var rowCells = new List<KeyValuePair<CellAddress, CellRecord>>();
             while (startIndex < persistedCells.Count && persistedCells[startIndex].Key.RowIndex < rowIndex)
@@ -225,7 +225,7 @@ namespace Aspose.Cells_FOSS
             return rowCells;
         }
 
-        private static List<MergeRegion> SortMergeRegions(IReadOnlyList<MergeRegion> mergeRegions)
+        private static List<MergeRegion> SortMergeRegions(IList<MergeRegion> mergeRegions)
         {
             var sortedRegions = new List<MergeRegion>(mergeRegions.Count);
             for (var index = 0; index < mergeRegions.Count; index++)
@@ -260,7 +260,7 @@ namespace Aspose.Cells_FOSS
             return left.TotalColumns.CompareTo(right.TotalColumns);
         }
 
-        private static List<XElement> BuildMergeCellElements(IReadOnlyList<MergeRegion> mergeRegions)
+        private static List<XElement> BuildMergeCellElements(IList<MergeRegion> mergeRegions)
         {
             var mergeCellElements = new List<XElement>(mergeRegions.Count);
             for (var index = 0; index < mergeRegions.Count; index++)
@@ -271,7 +271,7 @@ namespace Aspose.Cells_FOSS
             return mergeCellElements;
         }
 
-        internal static XElement BuildRowElement(int rowIndex, RowModel rowModel, IReadOnlyList<KeyValuePair<CellAddress, CellRecord>> rowCells, Aspose.Cells_FOSS.Core.DateSystem dateSystem, SharedStringRepository sharedStrings, SaveOptions options, StylesheetSaveContext stylesheet)
+        internal static XElement BuildRowElement(int rowIndex, RowModel rowModel, IList<KeyValuePair<CellAddress, CellRecord>> rowCells, Aspose.Cells_FOSS.Core.DateSystem dateSystem, SharedStringRepository sharedStrings, SaveOptions options, StylesheetSaveContext stylesheet)
         {
             var row = new XElement(MainNs + "row", new XAttribute("r", rowIndex + 1));
             if (rowModel != null && rowModel.Height.HasValue)
@@ -374,7 +374,7 @@ namespace Aspose.Cells_FOSS
             return column.Width.HasValue || column.Hidden || column.StyleIndex.HasValue;
         }
 
-        internal static List<int> GetWorksheetRowIndexes(IReadOnlyList<KeyValuePair<CellAddress, CellRecord>> persistedCells, IReadOnlyDictionary<int, RowModel> rows)
+        internal static List<int> GetWorksheetRowIndexes(IList<KeyValuePair<CellAddress, CellRecord>> persistedCells, IDictionary<int, RowModel> rows)
         {
             var indexes = new HashSet<int>();
             foreach (var pair in persistedCells)
@@ -392,7 +392,7 @@ namespace Aspose.Cells_FOSS
             return orderedIndexes;
         }
 
-        internal static List<ColumnRangeModel> NormalizeColumnRanges(IReadOnlyList<ColumnRangeModel> columns)
+        internal static List<ColumnRangeModel> NormalizeColumnRanges(IList<ColumnRangeModel> columns)
         {
             var ordered = new List<ColumnRangeModel>();
             for (var index = 0; index < columns.Count; index++)
@@ -455,7 +455,7 @@ namespace Aspose.Cells_FOSS
                 && left.StyleIndex == right.StyleIndex;
         }
 
-        internal static string CalculateDimensionReference(IReadOnlyList<KeyValuePair<CellAddress, CellRecord>> persistedCells, IReadOnlyList<MergeRegion> mergeRegions)
+        internal static string CalculateDimensionReference(IList<KeyValuePair<CellAddress, CellRecord>> persistedCells, IList<MergeRegion> mergeRegions)
         {
             var hasCells = persistedCells.Count > 0;
             var hasMerges = mergeRegions.Count > 0;
@@ -613,7 +613,7 @@ namespace Aspose.Cells_FOSS
             return cell;
         }
 
-        private static List<RichTextRunValue> CloneRichTextRuns(IReadOnlyList<RichTextRunValue> runs)
+        private static List<RichTextRunValue> CloneRichTextRuns(IList<RichTextRunValue> runs)
         {
             if (runs == null || runs.Count == 0)
             {

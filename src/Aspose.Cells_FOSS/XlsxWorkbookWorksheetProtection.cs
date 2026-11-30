@@ -104,11 +104,11 @@ namespace Aspose.Cells_FOSS
                 return true;
             }
 
-            if (!string.IsNullOrWhiteSpace(protection.PasswordHash)
-                || !string.IsNullOrWhiteSpace(protection.AlgorithmName)
-                || !string.IsNullOrWhiteSpace(protection.HashValue)
-                || !string.IsNullOrWhiteSpace(protection.SaltValue)
-                || !string.IsNullOrWhiteSpace(protection.SpinCount))
+            if (!Compat.TextCompat.IsNullOrWhiteSpace(protection.PasswordHash)
+                || !Compat.TextCompat.IsNullOrWhiteSpace(protection.AlgorithmName)
+                || !Compat.TextCompat.IsNullOrWhiteSpace(protection.HashValue)
+                || !Compat.TextCompat.IsNullOrWhiteSpace(protection.SaltValue)
+                || !Compat.TextCompat.IsNullOrWhiteSpace(protection.SpinCount))
             {
                 return true;
             }
@@ -167,7 +167,7 @@ namespace Aspose.Cells_FOSS
 
         private static void SetStringAttributeWhenPresent(XElement element, string attributeName, string value)
         {
-            if (!string.IsNullOrWhiteSpace(value))
+            if (!Compat.TextCompat.IsNullOrWhiteSpace(value))
             {
                 element.SetAttributeValue(attributeName, value);
             }

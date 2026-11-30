@@ -85,7 +85,7 @@ namespace Aspose.Cells_FOSS
             }
         }
 
-        internal static int GetNextPriority(IReadOnlyList<ConditionalFormattingModel> collections)
+        internal static int GetNextPriority(IList<ConditionalFormattingModel> collections)
         {
             var maxPriority = 0;
             for (var collectionIndex = 0; collectionIndex < collections.Count; collectionIndex++)

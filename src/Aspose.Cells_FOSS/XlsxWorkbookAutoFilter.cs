@@ -172,7 +172,7 @@ namespace Aspose.Cells_FOSS
             return element;
         }
 
-        private static XElement BuildFiltersElement(IReadOnlyList<string> filters)
+        private static XElement BuildFiltersElement(IList<string> filters)
         {
             if (filters.Count == 0)
             {
@@ -356,7 +356,7 @@ namespace Aspose.Cells_FOSS
             return element;
         }
 
-        private static List<FilterColumnModel> GetOrderedFilterColumns(IReadOnlyList<FilterColumnModel> columns)
+        private static List<FilterColumnModel> GetOrderedFilterColumns(IList<FilterColumnModel> columns)
         {
             var ordered = new List<FilterColumnModel>(columns.Count);
             for (var index = 0; index < columns.Count; index++)
@@ -876,7 +876,7 @@ namespace Aspose.Cells_FOSS
         }
         private static string NormalizeSortBy(string sortBy)
         {
-            if (string.IsNullOrWhiteSpace(sortBy))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(sortBy))
             {
                 return string.Empty;
             }

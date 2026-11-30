@@ -540,7 +540,7 @@ namespace Aspose.Cells_FOSS
         /// <summary>
         /// Gets the horizontal page breaks as sorted zero-based row indexes.
         /// </summary>
-        public IReadOnlyList<int> HorizontalPageBreaks
+        public IList<int> HorizontalPageBreaks
         {
             get
             {
@@ -551,7 +551,7 @@ namespace Aspose.Cells_FOSS
         /// <summary>
         /// Gets the vertical page breaks as sorted zero-based column indexes.
         /// </summary>
-        public IReadOnlyList<int> VerticalPageBreaks
+        public IList<int> VerticalPageBreaks
         {
             get
             {
@@ -601,7 +601,7 @@ namespace Aspose.Cells_FOSS
             _model.VerticalPageBreaks.Clear();
         }
 
-        private static IReadOnlyList<int> GetOrderedBreaks(ICollection<int> breaks)
+        private static IList<int> GetOrderedBreaks(ICollection<int> breaks)
         {
             var orderedBreaks = new List<int>(breaks);
             orderedBreaks.Sort();
@@ -638,7 +638,7 @@ namespace Aspose.Cells_FOSS
 
         private static string NormalizeText(string value)
         {
-            if (string.IsNullOrWhiteSpace(value))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(value))
             {
                 return null;
             }

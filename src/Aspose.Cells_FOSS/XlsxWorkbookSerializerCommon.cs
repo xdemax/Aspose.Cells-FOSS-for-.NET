@@ -55,7 +55,7 @@ namespace Aspose.Cells_FOSS
             }
         }
 
-        internal static XDocument BuildContentTypes(WorkbookModel model, bool hasSharedStrings, bool hasDateStyles, bool hasCoreProperties, bool hasExtendedProperties, int totalTableCount, int totalDrawingCount, IReadOnlyList<string> imageExtensions, IReadOnlyList<string> chartPartNames, IReadOnlyList<string> chartContentTypes, IReadOnlyList<string> chartCompanionPartNames, IReadOnlyList<string> chartCompanionContentTypes, bool hasTheme = false, int totalCommentCount = 0)
+        internal static XDocument BuildContentTypes(WorkbookModel model, bool hasSharedStrings, bool hasDateStyles, bool hasCoreProperties, bool hasExtendedProperties, int totalTableCount, int totalDrawingCount, IList<string> imageExtensions, IList<string> chartPartNames, IList<string> chartContentTypes, IList<string> chartCompanionPartNames, IList<string> chartCompanionContentTypes, bool hasTheme = false, int totalCommentCount = 0)
             {
                 var root = new XElement(ContentTypeNs + "Types",
                     new XElement(ContentTypeNs + "Default",
@@ -327,7 +327,7 @@ namespace Aspose.Cells_FOSS
         internal static bool TryParseMergeReference(string mergeReference, out MergeRegion region)
         {
             region = default(MergeRegion);
-            if (string.IsNullOrWhiteSpace(mergeReference))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(mergeReference))
             {
                 return false;
             }
@@ -406,7 +406,7 @@ namespace Aspose.Cells_FOSS
             return item;
         }
 
-        internal static XElement CreateInlineStringElement(string text, IReadOnlyList<RichTextRunValue> runs)
+        internal static XElement CreateInlineStringElement(string text, IList<RichTextRunValue> runs)
         {
             if (runs == null || runs.Count == 0)
             {

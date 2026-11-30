@@ -22,7 +22,7 @@ namespace Aspose.Cells_FOSS
         /// <summary>
         /// Gets the areas.
         /// </summary>
-        public IReadOnlyList<CellArea> Areas
+        public IList<CellArea> Areas
         {
             get
             {

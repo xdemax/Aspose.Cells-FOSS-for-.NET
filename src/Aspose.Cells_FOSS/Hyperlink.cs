@@ -145,7 +145,7 @@ namespace Aspose.Cells_FOSS
 
         private void AssignAddress(string value)
         {
-            if (string.IsNullOrWhiteSpace(value))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(value))
             {
                 _model.Address = null;
                 _model.SubAddress = null;

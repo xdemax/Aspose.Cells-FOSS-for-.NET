@@ -14,7 +14,7 @@ namespace Aspose.Cells_FOSS
         /// <summary>
         /// Gets a value indicating whether sues.
         /// </summary>
-        public IReadOnlyList<LoadIssue> Issues
+        public IList<LoadIssue> Issues
         {
             get
             {

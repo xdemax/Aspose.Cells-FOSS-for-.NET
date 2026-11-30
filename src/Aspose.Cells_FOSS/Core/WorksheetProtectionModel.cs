@@ -143,11 +143,11 @@ namespace Aspose.Cells_FOSS.Core
                 || AutoFilter
                 || PivotTables
                 || SelectUnlockedCells
-                || !string.IsNullOrWhiteSpace(PasswordHash)
-                || !string.IsNullOrWhiteSpace(AlgorithmName)
-                || !string.IsNullOrWhiteSpace(HashValue)
-                || !string.IsNullOrWhiteSpace(SaltValue)
-                || !string.IsNullOrWhiteSpace(SpinCount);
+                || !Compat.TextCompat.IsNullOrWhiteSpace(PasswordHash)
+                || !Compat.TextCompat.IsNullOrWhiteSpace(AlgorithmName)
+                || !Compat.TextCompat.IsNullOrWhiteSpace(HashValue)
+                || !Compat.TextCompat.IsNullOrWhiteSpace(SaltValue)
+                || !Compat.TextCompat.IsNullOrWhiteSpace(SpinCount);
         }
     }
 }

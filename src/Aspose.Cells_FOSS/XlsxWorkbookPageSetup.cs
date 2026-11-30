@@ -496,12 +496,12 @@ namespace Aspose.Cells_FOSS
                 segments.Add(normalizedColumns);
             }
 
-            return string.Join(",", segments);
+            return string.Join(",", segments.ToArray());
         }
 
         private static string NormalizePrintAreaList(string printArea, string sheetName)
         {
-            if (string.IsNullOrWhiteSpace(printArea))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(printArea))
             {
                 return string.Empty;
             }
@@ -513,7 +513,7 @@ namespace Aspose.Cells_FOSS
                 segments.Add(QualifyReference(sheetName, NormalizeAreaReference(RemoveWorksheetQualifier(segment))));
             }
 
-            return string.Join(",", segments);
+            return string.Join(",", segments.ToArray());
         }
 
         internal static string NormalizeLoadedPrintArea(string value)
@@ -524,7 +524,7 @@ namespace Aspose.Cells_FOSS
                 segments.Add(NormalizeAreaReference(RemoveWorksheetQualifier(segment)));
             }
 
-            return string.Join(",", segments);
+            return string.Join(",", segments.ToArray());
         }
 
         private static void ParseLoadedPrintTitles(string value, WorksheetDefinedNamesState state)
@@ -549,7 +549,7 @@ namespace Aspose.Cells_FOSS
 
         private static string NormalizeTitleRows(string value, string sheetName)
         {
-            if (string.IsNullOrWhiteSpace(value))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(value))
             {
                 return string.Empty;
             }
@@ -559,7 +559,7 @@ namespace Aspose.Cells_FOSS
 
         private static string NormalizeTitleColumns(string value, string sheetName)
         {
-            if (string.IsNullOrWhiteSpace(value))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(value))
             {
                 return string.Empty;
             }
@@ -742,7 +742,7 @@ namespace Aspose.Cells_FOSS
 
         private static bool IsColumnName(string value)
         {
-            if (string.IsNullOrWhiteSpace(value))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(value))
             {
                 return false;
             }
@@ -885,7 +885,7 @@ namespace Aspose.Cells_FOSS
 
         private static PageOrientation ParseOrientation(string value, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
         {
-            if (string.IsNullOrWhiteSpace(value))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(value))
             {
                 return PageOrientation.Default;
             }

@@ -1947,7 +1947,7 @@ namespace Aspose.Cells_FOSS.Rendering
             }
 
             var formatCode = NumberFormat.ResolveFormatCode(style.NumberFormat.Number, style.NumberFormat.Custom);
-            return string.IsNullOrWhiteSpace(formatCode) || string.Equals(formatCode, "General", StringComparison.Ordinal);
+            return Compat.TextCompat.IsNullOrWhiteSpace(formatCode) || string.Equals(formatCode, "General", StringComparison.Ordinal);
         }
 
         private static bool IsPlainNumber(object value)

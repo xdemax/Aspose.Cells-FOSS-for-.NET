@@ -144,7 +144,7 @@ namespace Aspose.Cells_FOSS
             foreach (var commentElement in commentListElement.Elements(MainNs + "comment"))
             {
                 var cellRef = (string)commentElement.Attribute("ref");
-                if (string.IsNullOrWhiteSpace(cellRef))
+                if (Compat.TextCompat.IsNullOrWhiteSpace(cellRef))
                 {
                     AddIssue(diagnostics, options, new LoadIssue("COM-R001", DiagnosticSeverity.Recoverable, "A comment with a missing ref attribute was skipped.", repairApplied: false)
                     {

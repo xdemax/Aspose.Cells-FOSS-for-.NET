@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net35</TargetFramework>
     <AssemblyName>Aspose.Cells.FOSS</AssemblyName>
     <RootNamespace>Aspose.Cells.FOSS</RootNamespace>
     <BuildInParallel>false</BuildInParallel>
@@ -50,12 +50,11 @@ https://github.com/aspose-cells-foss/Aspose.Cells-FOSS-for-.NET/releases/tag/V26
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- SkiaSharp powers the XLSX-to-PDF renderer (SKDocument.CreatePdf). -->
-    <PackageReference Include="SkiaSharp" Version="2.88.8" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Rendering\MapWorld110m.txt" />
+    <Compile Remove="Rendering\**\*.cs" />
   </ItemGroup>
 
   <ItemGroup>

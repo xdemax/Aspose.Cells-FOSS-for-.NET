@@ -812,7 +812,7 @@ namespace Aspose.Cells_FOSS
 
         private static string NormalizeFormula(string value)
         {
-            if (string.IsNullOrWhiteSpace(value))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(value))
             {
                 return string.Empty;
             }

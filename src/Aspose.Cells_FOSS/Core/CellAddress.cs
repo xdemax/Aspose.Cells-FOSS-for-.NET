@@ -38,7 +38,7 @@ namespace Aspose.Cells_FOSS.Core
         /// <returns>The cell address.</returns>
         public static CellAddress Parse(string cellReference)
         {
-            if (string.IsNullOrWhiteSpace(cellReference)) throw new ArgumentException("Cell reference must be non-empty.", nameof(cellReference));
+            if (Compat.TextCompat.IsNullOrWhiteSpace(cellReference)) throw new ArgumentException("Cell reference must be non-empty.", nameof(cellReference));
             var reference = cellReference.Trim();
             var index = 0;
             var column = 0;

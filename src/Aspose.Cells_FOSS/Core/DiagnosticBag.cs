@@ -14,7 +14,7 @@ namespace Aspose.Cells_FOSS.Core
         /// <summary>
         /// Gets the entries.
         /// </summary>
-        public IReadOnlyList<DiagnosticEntry> Entries
+        public IList<DiagnosticEntry> Entries
         {
             get
             {

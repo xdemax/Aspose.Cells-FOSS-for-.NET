@@ -82,7 +82,7 @@ namespace Aspose.Cells_FOSS
             }
             set
             {
-                if (string.IsNullOrWhiteSpace(value)) throw new CellsException("Worksheet name must be non-empty.");
+                if (Compat.TextCompat.IsNullOrWhiteSpace(value)) throw new CellsException("Worksheet name must be non-empty.");
                 _workbook.EnsureUniqueSheetName(value, _model);
                 _model.Name = value;
             }

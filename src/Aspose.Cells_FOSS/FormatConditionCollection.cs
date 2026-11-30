@@ -231,7 +231,7 @@ namespace Aspose.Cells_FOSS
             }
         }
 
-        private static void ReplaceAreas(ConditionalFormattingModel model, IReadOnlyList<CellArea> areas)
+        private static void ReplaceAreas(ConditionalFormattingModel model, IList<CellArea> areas)
         {
             model.Areas.Clear();
             for (var index = 0; index < areas.Count; index++)
@@ -269,7 +269,7 @@ namespace Aspose.Cells_FOSS
             }
         }
 
-        private static List<CellArea> SubtractAreas(IReadOnlyList<CellArea> sourceAreas, CellArea removal)
+        private static List<CellArea> SubtractAreas(IList<CellArea> sourceAreas, CellArea removal)
         {
             var remaining = new List<CellArea>();
             for (var index = 0; index < sourceAreas.Count; index++)

@@ -236,7 +236,7 @@ namespace Aspose.Cells_FOSS
             return left.Key.ColumnIndex.CompareTo(right.Key.ColumnIndex);
         }
 
-        internal static StylesheetLoadContext LoadStylesheet(ZipArchive archive, IReadOnlyDictionary<string, string> workbookRelationships, LoadOptions options, LoadDiagnostics diagnostics)
+        internal static StylesheetLoadContext LoadStylesheet(ZipArchive archive, IDictionary<string, string> workbookRelationships, LoadOptions options, LoadDiagnostics diagnostics)
         {
             var stylesUri = FindRelationshipTarget(workbookRelationships, "/xl/styles.xml");
             if (string.IsNullOrEmpty(stylesUri))

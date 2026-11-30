@@ -31,7 +31,7 @@ namespace Aspose.Cells_FOSS
                     if (endIndex > index)
                     {
                         var token = section.Substring(index + 1, endIndex - index - 1);
-                        if (!string.IsNullOrWhiteSpace(token) && token[0] == '$')
+                        if (!Compat.TextCompat.IsNullOrWhiteSpace(token) && token[0] == '$')
                         {
                             return true;
                         }
@@ -96,7 +96,7 @@ namespace Aspose.Cells_FOSS
         {
             replacement = string.Empty;
             resolvedCulture = fallbackCulture;
-            if (string.IsNullOrWhiteSpace(token) || token[0] != '$')
+            if (Compat.TextCompat.IsNullOrWhiteSpace(token) || token[0] != '$')
             {
                 return false;
             }
@@ -145,7 +145,7 @@ namespace Aspose.Cells_FOSS
 
         private static CultureInfo ResolveCulture(string localeCode, CultureInfo fallbackCulture)
         {
-            if (string.IsNullOrWhiteSpace(localeCode))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(localeCode))
             {
                 return fallbackCulture;
             }
@@ -160,7 +160,7 @@ namespace Aspose.Cells_FOSS
             {
                 return CultureInfo.GetCultureInfo(lcid);
             }
-            catch (CultureNotFoundException)
+            catch (ArgumentException)
             {
                 return fallbackCulture;
             }

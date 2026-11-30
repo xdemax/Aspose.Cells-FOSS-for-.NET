@@ -26,9 +26,9 @@ namespace Aspose.Cells_FOSS
         internal static WorksheetModel LoadWorksheet(
             string sheetName,
             XDocument worksheetDocument,
-            IReadOnlyDictionary<string, string> worksheetHyperlinkTargets,
+            IDictionary<string, string> worksheetHyperlinkTargets,
             Aspose.Cells_FOSS.Core.DateSystem dateSystem,
-            IReadOnlyList<SharedStringEntry> sharedStrings,
+            IList<SharedStringEntry> sharedStrings,
             StylesheetLoadContext stylesheet,
             LoadDiagnostics diagnostics,
             LoadOptions options,
@@ -204,7 +204,7 @@ namespace Aspose.Cells_FOSS
             worksheetModel.Columns.AddRange(NormalizeLoadedColumns(columns, diagnostics, options, sheetName));
         }
 
-        private static List<ColumnRangeModel> NormalizeLoadedColumns(IReadOnlyList<ColumnRangeModel> columns, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
+        private static List<ColumnRangeModel> NormalizeLoadedColumns(IList<ColumnRangeModel> columns, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
         {
             var ordered = new List<ColumnRangeModel>(columns.Count);
             for (var index = 0; index < columns.Count; index++)
@@ -347,7 +347,7 @@ namespace Aspose.Cells_FOSS
             XElement cellElement,
             int rowIndex,
             Aspose.Cells_FOSS.Core.DateSystem dateSystem,
-            IReadOnlyList<SharedStringEntry> sharedStrings,
+            IList<SharedStringEntry> sharedStrings,
             StylesheetLoadContext stylesheet,
             LoadDiagnostics diagnostics,
             LoadOptions options,
@@ -362,7 +362,7 @@ namespace Aspose.Cells_FOSS
             };
 
             var cellReference = (string)cellElement.Attribute("r");
-            if (string.IsNullOrWhiteSpace(cellReference))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(cellReference))
             {
                 AddIssue(diagnostics, options, new LoadIssue("CELL-F001", DiagnosticSeverity.Warning, "A cell without a reference was skipped.")
                 {
@@ -510,7 +510,7 @@ namespace Aspose.Cells_FOSS
             });
         }
 
-        private static bool ContainsOverlappingMergeRegion(IReadOnlyList<MergeRegion> mergeRegions, MergeRegion candidate)
+        private static bool ContainsOverlappingMergeRegion(IList<MergeRegion> mergeRegions, MergeRegion candidate)
         {
             for (var index = 0; index < mergeRegions.Count; index++)
             {
@@ -542,7 +542,7 @@ namespace Aspose.Cells_FOSS
             string rawValue,
             bool isDateStyle,
             Aspose.Cells_FOSS.Core.DateSystem dateSystem,
-            IReadOnlyList<SharedStringEntry> sharedStrings,
+            IList<SharedStringEntry> sharedStrings,
             LoadDiagnostics diagnostics,
             LoadOptions options,
             string sheetName,

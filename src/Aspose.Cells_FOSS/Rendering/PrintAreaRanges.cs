@@ -10,7 +10,7 @@ namespace Aspose.Cells_FOSS.Rendering
         public static List<MergeRegion> Read(string printArea)
         {
             var ranges = new List<MergeRegion>();
-            if (string.IsNullOrWhiteSpace(printArea)) return ranges;
+            if (Compat.TextCompat.IsNullOrWhiteSpace(printArea)) return ranges;
             var normalized = XlsxWorkbookPageSetup.NormalizeLoadedPrintArea(printArea);
             foreach (var part in normalized.Split(','))
             {

@@ -119,7 +119,7 @@ namespace Aspose.Cells_FOSS
         private static string FormatTextValue(string value, StyleValue style)
         {
             var formatCode = NumberFormat.ResolveFormatCode(style.NumberFormat.Number, style.NumberFormat.Custom);
-            if (string.IsNullOrWhiteSpace(formatCode) || string.Equals(formatCode, "General", StringComparison.Ordinal))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(formatCode) || string.Equals(formatCode, "General", StringComparison.Ordinal))
             {
                 return value;
             }
@@ -146,7 +146,7 @@ namespace Aspose.Cells_FOSS
         private static string FormatNumericValue(object value, StyleValue style, CultureInfo workbookCulture)
         {
             var formatCode = NumberFormat.ResolveFormatCode(style.NumberFormat.Number, style.NumberFormat.Custom);
-            if (string.IsNullOrWhiteSpace(formatCode) || string.Equals(formatCode, "General", StringComparison.Ordinal))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(formatCode) || string.Equals(formatCode, "General", StringComparison.Ordinal))
             {
                 return FormatGeneralNumericValue(value);
             }
@@ -162,7 +162,7 @@ namespace Aspose.Cells_FOSS
             var numericValue = DisplayTextFormatterSupport.ConvertToDouble(value);
             bool useAbsoluteValue;
             var selectedSection = DisplayTextFormatterSupport.SelectNumericSection(sections, numericValue, out useAbsoluteValue);
-            if (selectedSection == null || string.IsNullOrWhiteSpace(selectedSection.Raw))
+            if (selectedSection == null || Compat.TextCompat.IsNullOrWhiteSpace(selectedSection.Raw))
             {
                 return FormatStringValue(value);
             }
@@ -185,7 +185,7 @@ namespace Aspose.Cells_FOSS
             }
 
             var sanitizedSection = DisplayTextFormatterSupport.SanitizeNumericSection(localizedSection);
-            if (string.IsNullOrWhiteSpace(sanitizedSection))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(sanitizedSection))
             {
                 return FormatStringValue(value);
             }
@@ -280,7 +280,7 @@ namespace Aspose.Cells_FOSS
             }
 
             var formatCode = NumberFormat.ResolveFormatCode(style.NumberFormat.Number, style.NumberFormat.Custom);
-            if (string.IsNullOrWhiteSpace(formatCode) || string.Equals(formatCode, "General", StringComparison.Ordinal))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(formatCode) || string.Equals(formatCode, "General", StringComparison.Ordinal))
             {
                 return FormatRawDateTimeValue(value);
             }
@@ -289,7 +289,7 @@ namespace Aspose.Cells_FOSS
             // after locale and directive cleanup.
             var sections = DisplayTextFormatterSupport.ParseSections(formatCode);
             var section = DisplayTextFormatterSupport.SelectDateTimeSection(sections);
-            if (section == null || string.IsNullOrWhiteSpace(section.Raw))
+            if (section == null || Compat.TextCompat.IsNullOrWhiteSpace(section.Raw))
             {
                 return FormatRawDateTimeValue(value);
             }
@@ -304,7 +304,7 @@ namespace Aspose.Cells_FOSS
                 return DisplayTextDateFormatSupport.FormatElapsedTimeValue(TimeSpan.FromDays(serial), sectionFormat, sectionCulture);
             }
 
-            if (string.IsNullOrWhiteSpace(sectionFormat))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(sectionFormat))
             {
                 return FormatRawDateTimeValue(value);
             }

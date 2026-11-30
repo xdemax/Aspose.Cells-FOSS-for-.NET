@@ -83,7 +83,7 @@ namespace Aspose.Cells_FOSS.Rendering
 
         private static string ParseThemeFontName(string rawThemeXml, bool major)
         {
-            if (string.IsNullOrWhiteSpace(rawThemeXml))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(rawThemeXml))
             {
                 return null;
             }
@@ -96,7 +96,7 @@ namespace Aspose.Cells_FOSS.Rendering
                 var fontGroup = fontScheme != null ? fontScheme.Element(a + (major ? "majorFont" : "minorFont")) : null;
                 var latin = fontGroup != null ? fontGroup.Element(a + "latin") : null;
                 var name = latin != null ? (string)latin.Attribute("typeface") : null;
-                return string.IsNullOrWhiteSpace(name) ? null : name;
+                return Compat.TextCompat.IsNullOrWhiteSpace(name) ? null : name;
             }
             catch (Exception)
             {
@@ -319,7 +319,7 @@ namespace Aspose.Cells_FOSS.Rendering
 
         private static double[] ParseThemeLineWidths(string rawThemeXml)
         {
-            if (string.IsNullOrWhiteSpace(rawThemeXml))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(rawThemeXml))
             {
                 return null;
             }
@@ -355,7 +355,7 @@ namespace Aspose.Cells_FOSS.Rendering
 
         private static SKColor[] ParseThemeScheme(string rawThemeXml)
         {
-            if (string.IsNullOrWhiteSpace(rawThemeXml))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(rawThemeXml))
             {
                 return null;
             }

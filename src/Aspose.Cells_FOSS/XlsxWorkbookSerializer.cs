@@ -265,7 +265,7 @@ namespace Aspose.Cells_FOSS
             return count;
         }
 
-        private static List<RichTextRunValue> CloneRichTextRuns(IReadOnlyList<RichTextRunValue> runs)
+        private static List<RichTextRunValue> CloneRichTextRuns(IList<RichTextRunValue> runs)
         {
             var cloned = new List<RichTextRunValue>(runs.Count);
             for (var index = 0; index < runs.Count; index++)
@@ -372,7 +372,7 @@ namespace Aspose.Cells_FOSS
             return total;
         }
 
-        private static IReadOnlyList<string> CollectChartCompanionPartNames(WorkbookModel model, int[] chartFileOffsets, int totalDrawingCount)
+        private static IList<string> CollectChartCompanionPartNames(WorkbookModel model, int[] chartFileOffsets, int totalDrawingCount)
         {
             var result = new List<string>();
             var userShapesCounter = totalDrawingCount;
@@ -434,7 +434,7 @@ namespace Aspose.Cells_FOSS
             return result;
         }
 
-        private static IReadOnlyList<string> CollectChartCompanionContentTypes(WorkbookModel model)
+        private static IList<string> CollectChartCompanionContentTypes(WorkbookModel model)
         {
             var result = new List<string>();
             for (var i = 0; i < model.Worksheets.Count; i++)
@@ -471,7 +471,7 @@ namespace Aspose.Cells_FOSS
             return result;
         }
 
-        private static IReadOnlyList<string> CollectChartPartNames(WorkbookModel model, int[] chartFileOffsets)
+        private static IList<string> CollectChartPartNames(WorkbookModel model, int[] chartFileOffsets)
         {
             var result = new List<string>();
             for (var i = 0; i < model.Worksheets.Count; i++)
@@ -500,7 +500,7 @@ namespace Aspose.Cells_FOSS
             return result;
         }
 
-        private static IReadOnlyList<string> CollectChartContentTypes(WorkbookModel model)
+        private static IList<string> CollectChartContentTypes(WorkbookModel model)
         {
             var result = new List<string>();
             for (var i = 0; i < model.Worksheets.Count; i++)
@@ -586,7 +586,7 @@ namespace Aspose.Cells_FOSS
                 }
             }
 
-            return string.Join("/", stack);
+            return string.Join("/", stack.ToArray());
         }
 
         private static void WriteChartFiles(ZipArchive archive, ChartModel chart, int globalChartNumber, ref int userShapesDrawingCounter)
@@ -803,7 +803,7 @@ namespace Aspose.Cells_FOSS
             return changed;
         }
 
-        private static IReadOnlyList<string> CollectImageExtensions(WorkbookModel model)
+        private static IList<string> CollectImageExtensions(WorkbookModel model)
         {
             var seen = new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);
             var result = new List<string>();
@@ -986,7 +986,7 @@ namespace Aspose.Cells_FOSS
                     {
                         var sheetElement = sheetElements[index];
                         var sheetName = (string)sheetElement.Attribute("name");
-                        if (string.IsNullOrWhiteSpace(sheetName))
+                        if (Compat.TextCompat.IsNullOrWhiteSpace(sheetName))
                         {
                             sheetName = "Sheet" + (index + 1);
                         }
@@ -1070,7 +1070,7 @@ namespace Aspose.Cells_FOSS
             }
         }
 
-        private static void LoadExternalLinks(ZipArchive archive, XElement workbookRoot, IReadOnlyDictionary<string, string> workbookRelationships, WorkbookModel workbookModel)
+        private static void LoadExternalLinks(ZipArchive archive, XElement workbookRoot, IDictionary<string, string> workbookRelationships, WorkbookModel workbookModel)
         {
             var externalReferencesElement = workbookRoot.Element(MainNs + "externalReferences");
             if (externalReferencesElement == null)

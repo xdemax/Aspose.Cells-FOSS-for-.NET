@@ -104,7 +104,7 @@ namespace Aspose.Cells_FOSS
         /// <summary>
         /// Gets the current merged-cell regions in worksheet order.
         /// </summary>
-        public IReadOnlyList<CellArea> MergedCells
+        public IList<CellArea> MergedCells
         {
             get
             {

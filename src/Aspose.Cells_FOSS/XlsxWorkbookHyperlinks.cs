@@ -115,7 +115,7 @@ namespace Aspose.Cells_FOSS
             return targets;
         }
 
-        internal static void LoadHyperlinks(WorksheetModel worksheetModel, XElement worksheetRoot, IReadOnlyDictionary<string, string> hyperlinkTargets, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
+        internal static void LoadHyperlinks(WorksheetModel worksheetModel, XElement worksheetRoot, IDictionary<string, string> hyperlinkTargets, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
         {
             worksheetModel.Hyperlinks.Clear();
 
@@ -199,7 +199,7 @@ namespace Aspose.Cells_FOSS
             }
         }
 
-        internal static List<HyperlinkModel> GetOrderedHyperlinks(IReadOnlyList<HyperlinkModel> hyperlinks)
+        internal static List<HyperlinkModel> GetOrderedHyperlinks(IList<HyperlinkModel> hyperlinks)
         {
             var ordered = new List<HyperlinkModel>(hyperlinks.Count);
             for (var index = 0; index < hyperlinks.Count; index++)
@@ -276,7 +276,7 @@ namespace Aspose.Cells_FOSS
             return true;
         }
 
-        private static bool ContainsOverlappingHyperlink(IReadOnlyList<HyperlinkModel> hyperlinks, HyperlinkModel candidate)
+        private static bool ContainsOverlappingHyperlink(IList<HyperlinkModel> hyperlinks, HyperlinkModel candidate)
         {
             for (var index = 0; index < hyperlinks.Count; index++)
             {

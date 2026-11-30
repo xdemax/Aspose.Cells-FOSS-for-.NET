@@ -46,7 +46,7 @@ namespace Aspose.Cells_FOSS
             }
         }
 
-        internal static void ValidateUniqueDisplayName(IReadOnlyList<ListObjectModel> existing, string displayName, int skipIndex)
+        internal static void ValidateUniqueDisplayName(IList<ListObjectModel> existing, string displayName, int skipIndex)
         {
             for (var i = 0; i < existing.Count; i++)
             {
@@ -62,7 +62,7 @@ namespace Aspose.Cells_FOSS
             }
         }
 
-        internal static void ValidateNoOverlap(IReadOnlyList<ListObjectModel> existing, int startRow, int startColumn, int endRow, int endColumn, int skipIndex)
+        internal static void ValidateNoOverlap(IList<ListObjectModel> existing, int startRow, int startColumn, int endRow, int endColumn, int skipIndex)
         {
             for (var i = 0; i < existing.Count; i++)
             {

@@ -670,13 +670,13 @@ namespace Aspose.Cells_FOSS
                 }
 
                 var idAttribute = element.Attribute("id");
-                if (idAttribute == null || string.IsNullOrWhiteSpace(idAttribute.Value))
+                if (idAttribute == null || Compat.TextCompat.IsNullOrWhiteSpace(idAttribute.Value))
                 {
                     continue;
                 }
 
                 Guid parsedGuid;
-                if (!Guid.TryParse(idAttribute.Value, out parsedGuid))
+                if (!Compat.GuidCompat.TryParse(idAttribute.Value, out parsedGuid))
                 {
                     continue;
                 }

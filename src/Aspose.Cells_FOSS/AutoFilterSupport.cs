@@ -9,7 +9,7 @@ namespace Aspose.Cells_FOSS
     {
         internal static string NormalizeOptionalRange(string value, string parameterName)
         {
-            if (string.IsNullOrWhiteSpace(value))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(value))
             {
                 return string.Empty;
             }
@@ -25,7 +25,7 @@ namespace Aspose.Cells_FOSS
 
         internal static string NormalizeRequiredRange(string value, string parameterName)
         {
-            if (string.IsNullOrWhiteSpace(value))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(value))
             {
                 throw new CellsException(parameterName + " must be a valid cell or range reference.");
             }
@@ -42,7 +42,7 @@ namespace Aspose.Cells_FOSS
         internal static bool TryNormalizeRange(string value, out string normalized)
         {
             normalized = string.Empty;
-            if (string.IsNullOrWhiteSpace(value))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(value))
             {
                 return false;
             }
@@ -69,7 +69,7 @@ namespace Aspose.Cells_FOSS
 
         internal static string NormalizeOptionalText(string value)
         {
-            if (string.IsNullOrWhiteSpace(value))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(value))
             {
                 return string.Empty;
             }
@@ -79,7 +79,7 @@ namespace Aspose.Cells_FOSS
 
         internal static FilterOperatorType ParseOperatorOrDefault(string value)
         {
-            if (string.IsNullOrWhiteSpace(value))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(value))
             {
                 return FilterOperatorType.Equal;
             }
@@ -104,7 +104,7 @@ namespace Aspose.Cells_FOSS
         internal static bool TryParseOperator(string value, out FilterOperatorType operatorType)
         {
             operatorType = FilterOperatorType.Equal;
-            if (string.IsNullOrWhiteSpace(value))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(value))
             {
                 return true;
             }

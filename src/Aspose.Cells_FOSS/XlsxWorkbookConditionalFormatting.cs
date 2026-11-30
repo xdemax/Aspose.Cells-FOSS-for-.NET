@@ -165,7 +165,7 @@ namespace Aspose.Cells_FOSS
 
         private static bool TryLoadAreas(ConditionalFormattingModel formatting, string sqref, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
         {
-            if (string.IsNullOrWhiteSpace(sqref))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(sqref))
             {
                 if (options.StrictMode)
                 {
@@ -611,7 +611,7 @@ namespace Aspose.Cells_FOSS
             return new CellAddress(area.FirstRow, area.FirstColumn).ToString();
         }
 
-        private static List<ConditionalFormattingModel> GetOrderedConditionalFormattings(IReadOnlyList<ConditionalFormattingModel> collections)
+        private static List<ConditionalFormattingModel> GetOrderedConditionalFormattings(IList<ConditionalFormattingModel> collections)
         {
             var ordered = new List<ConditionalFormattingModel>(collections.Count);
             for (var index = 0; index < collections.Count; index++)
@@ -635,7 +635,7 @@ namespace Aspose.Cells_FOSS
             return FormatConditionCollection.CompareAreas(left.Areas[0], right.Areas[0]);
         }
 
-        private static string BuildSqref(IReadOnlyList<CellArea> areas)
+        private static string BuildSqref(IList<CellArea> areas)
         {
             var references = new List<string>(areas.Count);
             for (var index = 0; index < areas.Count; index++)
@@ -643,7 +643,7 @@ namespace Aspose.Cells_FOSS
                 references.Add(ToAreaReference(areas[index]));
             }
 
-            return string.Join(" ", references);
+            return string.Join(" ", references.ToArray());
         }
 
         private static string ToAreaReference(CellArea area)

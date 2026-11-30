@@ -8,7 +8,7 @@ namespace Aspose.Cells_FOSS
 {
     internal static class DisplayTextFormatterSupport
     {
-        internal static DisplayFormatSectionInfo SelectNumericSection(IReadOnlyList<DisplayFormatSectionInfo> sections, double numericValue, out bool useAbsoluteValue)
+        internal static DisplayFormatSectionInfo SelectNumericSection(IList<DisplayFormatSectionInfo> sections, double numericValue, out bool useAbsoluteValue)
         {
             useAbsoluteValue = false;
             var numericSectionCount = sections.Count < 3 ? sections.Count : 3;
@@ -80,7 +80,7 @@ namespace Aspose.Cells_FOSS
             return sections[2];
         }
 
-        internal static DisplayFormatSectionInfo SelectTextSection(IReadOnlyList<DisplayFormatSectionInfo> sections)
+        internal static DisplayFormatSectionInfo SelectTextSection(IList<DisplayFormatSectionInfo> sections)
         {
             if (sections.Count >= 4)
             {
@@ -99,12 +99,12 @@ namespace Aspose.Cells_FOSS
             return null;
         }
 
-        internal static DisplayFormatSectionInfo SelectDateTimeSection(IReadOnlyList<DisplayFormatSectionInfo> sections)
+        internal static DisplayFormatSectionInfo SelectDateTimeSection(IList<DisplayFormatSectionInfo> sections)
         {
             var dateSectionCount = sections.Count < 3 ? sections.Count : 3;
             for (var index = 0; index < dateSectionCount; index++)
             {
-                if (!string.IsNullOrWhiteSpace(sections[index].Raw))
+                if (!Compat.TextCompat.IsNullOrWhiteSpace(sections[index].Raw))
                 {
                     return sections[index];
                 }
@@ -223,7 +223,7 @@ namespace Aspose.Cells_FOSS
         {
             conditionOperator = string.Empty;
             conditionValue = 0;
-            if (string.IsNullOrWhiteSpace(token))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(token))
             {
                 return false;
             }

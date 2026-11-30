@@ -15,7 +15,7 @@ namespace Aspose.Cells_FOSS.Core
         /// <summary>
         /// Gets the values.
         /// </summary>
-        public IReadOnlyList<string> Values
+        public IList<string> Values
         {
             get
             {
@@ -32,7 +32,7 @@ namespace Aspose.Cells_FOSS.Core
         /// <summary>
         /// Gets the logical shared-string entries.
         /// </summary>
-        public IReadOnlyList<SharedStringEntry> Entries
+        public IList<SharedStringEntry> Entries
         {
             get
             {

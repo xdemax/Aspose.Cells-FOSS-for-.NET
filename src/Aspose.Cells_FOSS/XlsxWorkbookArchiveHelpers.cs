@@ -36,7 +36,7 @@ namespace Aspose.Cells_FOSS
                 using (var stream = EnsureSeekable(rawStream))
                 {
                     stream.Position = 0;
-                    return XDocument.Load(stream, System.Xml.Linq.LoadOptions.PreserveWhitespace);
+                    return XDocument.Parse(new StreamReader(stream).ReadToEnd(), System.Xml.Linq.LoadOptions.PreserveWhitespace);
                 }
             }
         }
@@ -66,7 +66,7 @@ namespace Aspose.Cells_FOSS
             return relationships;
         }
 
-        internal static string FindRelationshipTarget(IReadOnlyDictionary<string, string> workbookRelationships, string expectedPath)
+        internal static string FindRelationshipTarget(IDictionary<string, string> workbookRelationships, string expectedPath)
         {
             foreach (var pair in workbookRelationships)
             {
@@ -79,7 +79,7 @@ namespace Aspose.Cells_FOSS
             return string.Empty;
         }
 
-        internal static string FindRelationshipTargetByType(IReadOnlyDictionary<string, string> workbookRelationships, string relationshipType)
+        internal static string FindRelationshipTargetByType(IDictionary<string, string> workbookRelationships, string relationshipType)
         {
             foreach (var pair in workbookRelationships)
             {
@@ -92,7 +92,7 @@ namespace Aspose.Cells_FOSS
             return string.Empty;
         }
 
-        internal static IReadOnlyList<SharedStringEntry> LoadSharedStrings(ZipArchive archive, IReadOnlyDictionary<string, string> workbookRelationships, LoadOptions options, LoadDiagnostics diagnostics)
+        internal static IList<SharedStringEntry> LoadSharedStrings(ZipArchive archive, IDictionary<string, string> workbookRelationships, LoadOptions options, LoadDiagnostics diagnostics)
         {
             var sharedStringsUri = FindRelationshipTarget(workbookRelationships, "/xl/sharedStrings.xml");
             if (string.IsNullOrEmpty(sharedStringsUri))
@@ -128,7 +128,7 @@ namespace Aspose.Cells_FOSS
             return items;
         }
 
-        internal static HashSet<int> LoadDateStyleIndexes(ZipArchive archive, IReadOnlyDictionary<string, string> workbookRelationships, LoadOptions options, LoadDiagnostics diagnostics)
+        internal static HashSet<int> LoadDateStyleIndexes(ZipArchive archive, IDictionary<string, string> workbookRelationships, LoadOptions options, LoadDiagnostics diagnostics)
         {
             var stylesUri = FindRelationshipTarget(workbookRelationships, "/xl/styles.xml");
             if (string.IsNullOrEmpty(stylesUri))
@@ -217,7 +217,7 @@ namespace Aspose.Cells_FOSS
 
         internal static string NormalizeFormula(string value)
         {
-            if (string.IsNullOrWhiteSpace(value))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(value))
             {
                 return string.Empty;
             }
@@ -242,7 +242,7 @@ namespace Aspose.Cells_FOSS
                 }
             }
 
-            return textNodes.Count > 0 ? string.Concat(textNodes) : inlineStringElement.Value;
+            return textNodes.Count > 0 ? string.Concat(textNodes.ToArray()) : inlineStringElement.Value;
         }
 
         internal static SharedStringEntry ReadSharedStringEntry(XElement inlineStringElement)
@@ -390,7 +390,7 @@ namespace Aspose.Cells_FOSS
             }
 
             var rgb = (string)colorElement.Attribute("rgb");
-            if (string.IsNullOrWhiteSpace(rgb))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(rgb))
             {
                 return default(ColorValue);
             }
@@ -472,10 +472,10 @@ namespace Aspose.Cells_FOSS
             }
         }
 
-        internal static string ResolveWorksheetUri(int sheetIndex, string relationshipId, IReadOnlyDictionary<string, string> workbookRelationships, ZipArchive archive, LoadDiagnostics diagnostics, string sheetName, LoadOptions options)
+        internal static string ResolveWorksheetUri(int sheetIndex, string relationshipId, IDictionary<string, string> workbookRelationships, ZipArchive archive, LoadDiagnostics diagnostics, string sheetName, LoadOptions options)
         {
-            string worksheetUri;
-            if (!string.IsNullOrWhiteSpace(relationshipId) && workbookRelationships.TryGetValue(relationshipId, out worksheetUri))
+            string worksheetUri = null;
+            if (!Compat.TextCompat.IsNullOrWhiteSpace(relationshipId) && workbookRelationships.TryGetValue(relationshipId, out worksheetUri))
             {
                 return worksheetUri;
             }
@@ -532,7 +532,7 @@ namespace Aspose.Cells_FOSS
 
         internal static bool LooksLikeDateFormat(string formatCode)
         {
-            if (string.IsNullOrWhiteSpace(formatCode))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(formatCode))
             {
                 return false;
             }

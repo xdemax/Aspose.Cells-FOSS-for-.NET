@@ -117,7 +117,7 @@ namespace Aspose.Cells_FOSS
                 }
 
                 Number = 0;
-                Custom = string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+                Custom = Compat.TextCompat.IsNullOrWhiteSpace(value) ? null : value.Trim();
             }
         }
 

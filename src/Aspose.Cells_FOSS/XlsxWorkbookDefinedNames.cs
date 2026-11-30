@@ -130,7 +130,7 @@ namespace Aspose.Cells_FOSS
             }
         }
 
-        private static bool ContainsDuplicate(IReadOnlyList<DefinedNameModel> definedNames, string name, int? localSheetIndex)
+        private static bool ContainsDuplicate(IList<DefinedNameModel> definedNames, string name, int? localSheetIndex)
         {
             for (var index = 0; index < definedNames.Count; index++)
             {

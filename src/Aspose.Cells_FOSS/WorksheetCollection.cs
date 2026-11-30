@@ -119,7 +119,7 @@ namespace Aspose.Cells_FOSS
         /// </summary>
         public int Add(string sheetName)
         {
-            if (string.IsNullOrWhiteSpace(sheetName)) throw new CellsException("Worksheet name must be non-empty.");
+            if (Compat.TextCompat.IsNullOrWhiteSpace(sheetName)) throw new CellsException("Worksheet name must be non-empty.");
             _workbook.EnsureUniqueSheetName(sheetName);
             _workbook.Model.Worksheets.Add(new WorksheetModel(sheetName));
             return _workbook.Model.Worksheets.Count - 1;

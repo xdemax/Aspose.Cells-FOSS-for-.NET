@@ -144,9 +144,9 @@ namespace Aspose.Cells_FOSS
             }
         }
 
-        private static bool TryLoadAreas(IReadOnlyList<ValidationModel> existingValidations, ValidationModel candidate, string sqref, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
+        private static bool TryLoadAreas(IList<ValidationModel> existingValidations, ValidationModel candidate, string sqref, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
         {
-            if (string.IsNullOrWhiteSpace(sqref))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(sqref))
             {
                 if (options.StrictMode)
                 {
@@ -224,7 +224,7 @@ namespace Aspose.Cells_FOSS
             return true;
         }
 
-        private static bool ConflictsWithExisting(IReadOnlyList<ValidationModel> existingValidations, ValidationModel candidate, CellArea area)
+        private static bool ConflictsWithExisting(IList<ValidationModel> existingValidations, ValidationModel candidate, CellArea area)
         {
             for (var validationIndex = 0; validationIndex < existingValidations.Count; validationIndex++)
             {
@@ -249,7 +249,7 @@ namespace Aspose.Cells_FOSS
             return false;
         }
 
-        private static List<ValidationModel> GetOrderedValidations(IReadOnlyList<ValidationModel> validations)
+        private static List<ValidationModel> GetOrderedValidations(IList<ValidationModel> validations)
         {
             var ordered = new List<ValidationModel>(validations.Count);
             for (var index = 0; index < validations.Count; index++)
@@ -273,7 +273,7 @@ namespace Aspose.Cells_FOSS
             return ValidationCollection.CompareAreas(left.Areas[0], right.Areas[0]);
         }
 
-        private static string BuildSqref(IReadOnlyList<CellArea> areas)
+        private static string BuildSqref(IList<CellArea> areas)
         {
             var references = new List<string>(areas.Count);
             for (var index = 0; index < areas.Count; index++)
@@ -281,7 +281,7 @@ namespace Aspose.Cells_FOSS
                 references.Add(ToAreaReference(areas[index]));
             }
 
-            return string.Join(" ", references);
+            return string.Join(" ", references.ToArray());
         }
 
         private static string ToAreaReference(CellArea area)

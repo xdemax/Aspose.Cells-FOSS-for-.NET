@@ -43,7 +43,7 @@ namespace Aspose.Cells_FOSS
         /// <returns>The int.</returns>
         public static int? GetBuiltInFormatId(string formatCode)
         {
-            if (string.IsNullOrWhiteSpace(formatCode))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(formatCode))
             {
                 return 0;
             }

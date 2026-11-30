@@ -131,7 +131,7 @@ namespace Aspose.Cells_FOSS
             return graphicData != null && string.Equals((string)graphicData.Attribute("uri"), DiagramGraphicDataUri, StringComparison.Ordinal);
         }
 
-        private static string ResolveSmartArtDrawingUri(XElement graphicFrame, IReadOnlyDictionary<string, string> drawingTargets, IReadOnlyDictionary<string, string> allRels, ZipArchive archive)
+        private static string ResolveSmartArtDrawingUri(XElement graphicFrame, IDictionary<string, string> drawingTargets, IDictionary<string, string> allRels, ZipArchive archive)
         {
             // The diagram's data part carries a dsp:dataModelExt whose relId points to the drawing.
             var graphicData = graphicFrame.Element(ANs + "graphic").Element(ANs + "graphicData");
@@ -175,7 +175,7 @@ namespace Aspose.Cells_FOSS
             return null;
         }
 
-        private static IReadOnlyDictionary<string, string> LoadAllDrawingRelTargets(ZipArchive archive, string drawingUri)
+        private static IDictionary<string, string> LoadAllDrawingRelTargets(ZipArchive archive, string drawingUri)
         {
             var result = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             var entry = GetEntry(archive, GetDrawingRelsUri(drawingUri));
@@ -197,7 +197,7 @@ namespace Aspose.Cells_FOSS
             return result;
         }
 
-        private static void LoadTwoCellAnchorPictures(WorksheetModel worksheetModel, XElement drawingRoot, IReadOnlyDictionary<string, string> imageTargets, ZipArchive archive, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
+        private static void LoadTwoCellAnchorPictures(WorksheetModel worksheetModel, XElement drawingRoot, IDictionary<string, string> imageTargets, ZipArchive archive, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
         {
             foreach (var anchor in drawingRoot.Elements(XdrNs + "twoCellAnchor"))
             {
@@ -222,7 +222,7 @@ namespace Aspose.Cells_FOSS
             }
         }
 
-        private static void LoadOneCellAnchorPictures(WorksheetModel worksheetModel, XElement drawingRoot, IReadOnlyDictionary<string, string> imageTargets, ZipArchive archive, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
+        private static void LoadOneCellAnchorPictures(WorksheetModel worksheetModel, XElement drawingRoot, IDictionary<string, string> imageTargets, ZipArchive archive, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
         {
             foreach (var anchor in drawingRoot.Elements(XdrNs + "oneCellAnchor"))
             {
@@ -247,7 +247,7 @@ namespace Aspose.Cells_FOSS
             }
         }
 
-        private static void LoadShapeImages(WorksheetModel worksheetModel, IReadOnlyDictionary<string, string> imageTargets, ZipArchive archive)
+        private static void LoadShapeImages(WorksheetModel worksheetModel, IDictionary<string, string> imageTargets, ZipArchive archive)
         {
             worksheetModel.ShapeImages.Clear();
 
@@ -721,7 +721,7 @@ namespace Aspose.Cells_FOSS
             model.ExtentCy = cy;
         }
 
-        private static PictureModel ParsePicture(XElement pic, XElement fromEl, XElement toEl, IReadOnlyDictionary<string, string> imageTargets, ZipArchive archive, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
+        private static PictureModel ParsePicture(XElement pic, XElement fromEl, XElement toEl, IDictionary<string, string> imageTargets, ZipArchive archive, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
         {
             var rId = GetBlipRId(pic);
             if (string.IsNullOrEmpty(rId))
@@ -756,7 +756,7 @@ namespace Aspose.Cells_FOSS
             return model;
         }
 
-        private static PictureModel ParseOneCellPicture(XElement pic, XElement fromEl, XElement extEl, IReadOnlyDictionary<string, string> imageTargets, ZipArchive archive, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
+        private static PictureModel ParseOneCellPicture(XElement pic, XElement fromEl, XElement extEl, IDictionary<string, string> imageTargets, ZipArchive archive, LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
         {
             var rId = GetBlipRId(pic);
             if (string.IsNullOrEmpty(rId))
@@ -832,7 +832,7 @@ namespace Aspose.Cells_FOSS
             return (string)cNvPr?.Attribute("name") ?? string.Empty;
         }
 
-        private static byte[] LoadImageData(string rId, IReadOnlyDictionary<string, string> imageTargets, ZipArchive archive, LoadDiagnostics diagnostics, LoadOptions options, string sheetName, string pictureName)
+        private static byte[] LoadImageData(string rId, IDictionary<string, string> imageTargets, ZipArchive archive, LoadDiagnostics diagnostics, LoadOptions options, string sheetName, string pictureName)
         {
             string mediaUri;
             if (!imageTargets.TryGetValue(rId, out mediaUri))
@@ -889,7 +889,7 @@ namespace Aspose.Cells_FOSS
             model.ExtentCy = cy;
         }
 
-        private static IReadOnlyDictionary<string, string> LoadDrawingImageTargets(ZipArchive archive, string drawingUri)
+        private static IDictionary<string, string> LoadDrawingImageTargets(ZipArchive archive, string drawingUri)
         {
             return LoadDrawingTargetsByType(archive, drawingUri, ImageRelationshipType);
         }
@@ -1003,7 +1003,7 @@ namespace Aspose.Cells_FOSS
             public bool IsChartEx;
         }
 
-        private static IReadOnlyDictionary<string, ChartTarget> LoadDrawingChartTargets(ZipArchive archive, string drawingUri)
+        private static IDictionary<string, ChartTarget> LoadDrawingChartTargets(ZipArchive archive, string drawingUri)
         {
             var relsUri = GetDrawingRelsUri(drawingUri);
             var entry = GetEntry(archive, relsUri);
@@ -1037,7 +1037,7 @@ namespace Aspose.Cells_FOSS
             return targets;
         }
 
-        private static IReadOnlyDictionary<string, string> LoadDrawingTargetsByType(ZipArchive archive, string drawingUri, string relationshipType)
+        private static IDictionary<string, string> LoadDrawingTargetsByType(ZipArchive archive, string drawingUri, string relationshipType)
         {
             var relsUri = GetDrawingRelsUri(drawingUri);
             var entry = GetEntry(archive, relsUri);
@@ -1145,7 +1145,7 @@ namespace Aspose.Cells_FOSS
         private const string ChartExGraphicDataUri = "http://schemas.microsoft.com/office/drawing/2014/chartex";
 
         private static void LoadTwoCellAnchorCharts(WorksheetModel worksheetModel, XElement drawingRoot,
-            IReadOnlyDictionary<string, ChartTarget> chartTargets, ZipArchive archive,
+            IDictionary<string, ChartTarget> chartTargets, ZipArchive archive,
             LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
         {
             foreach (var anchor in drawingRoot.Elements(XdrNs + "twoCellAnchor"))
@@ -1182,7 +1182,7 @@ namespace Aspose.Cells_FOSS
         }
 
         private static void LoadOneCellAnchorCharts(WorksheetModel worksheetModel, XElement drawingRoot,
-            IReadOnlyDictionary<string, ChartTarget> chartTargets, ZipArchive archive,
+            IDictionary<string, ChartTarget> chartTargets, ZipArchive archive,
             LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
         {
             foreach (var anchor in drawingRoot.Elements(XdrNs + "oneCellAnchor"))
@@ -1217,7 +1217,7 @@ namespace Aspose.Cells_FOSS
         }
 
         private static void LoadPreservedRawShapeCharts(WorksheetModel worksheetModel,
-            IReadOnlyDictionary<string, ChartTarget> chartTargets, ZipArchive archive,
+            IDictionary<string, ChartTarget> chartTargets, ZipArchive archive,
             LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
         {
             var claimedRelationshipIds = new HashSet<string>(StringComparer.Ordinal);
@@ -1280,7 +1280,7 @@ namespace Aspose.Cells_FOSS
 
         private static ChartModel ParseChart(XElement graphicFrame, XElement rawContainerElement,
             XElement fromEl, XElement toEl, XElement extEl,
-            IReadOnlyDictionary<string, ChartTarget> chartTargets, ZipArchive archive,
+            IDictionary<string, ChartTarget> chartTargets, ZipArchive archive,
             LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
         {
             var rId = GetChartRelationshipId(graphicFrame);
@@ -1336,7 +1336,7 @@ namespace Aspose.Cells_FOSS
         }
 
         private static ChartModel LoadChartForRelationship(string relationshipId, string chartName, XElement rawContainerElement,
-            IReadOnlyDictionary<string, ChartTarget> chartTargets, ZipArchive archive,
+            IDictionary<string, ChartTarget> chartTargets, ZipArchive archive,
             LoadDiagnostics diagnostics, LoadOptions options, string sheetName)
         {
             ChartTarget chartTarget;

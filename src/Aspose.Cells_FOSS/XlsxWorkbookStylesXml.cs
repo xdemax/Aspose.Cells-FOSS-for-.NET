@@ -12,13 +12,13 @@ namespace Aspose.Cells_FOSS
     internal static class XlsxWorkbookStylesXml
     {
         internal static XDocument BuildStylesheetDocument(
-            IReadOnlyList<FontValue> fonts,
-            IReadOnlyList<FillValue> fills,
-            IReadOnlyList<BordersValue> borders,
+            IList<FontValue> fonts,
+            IList<FillValue> fills,
+            IList<BordersValue> borders,
             CellFormatValue normalCellFormat,
-            IReadOnlyList<CellFormatValue> cellFormats,
-            IReadOnlyList<KeyValuePair<int, string>> customNumberFormats,
-            IReadOnlyList<StyleValue> differentialFormats)
+            IList<CellFormatValue> cellFormats,
+            IList<KeyValuePair<int, string>> customNumberFormats,
+            IList<StyleValue> differentialFormats)
         {
             var stylesheet = new XElement(MainNs + "styleSheet");
             if (customNumberFormats.Count > 0)
@@ -100,7 +100,7 @@ namespace Aspose.Cells_FOSS
             }
             return styles;
         }
-        internal static List<XElement> BuildFontElements(IReadOnlyList<FontValue> fonts)
+        internal static List<XElement> BuildFontElements(IList<FontValue> fonts)
         {
             var elements = new List<XElement>(fonts.Count);
             for (var index = 0; index < fonts.Count; index++)
@@ -109,7 +109,7 @@ namespace Aspose.Cells_FOSS
             }
             return elements;
         }
-        internal static List<XElement> BuildFillElements(IReadOnlyList<FillValue> fills)
+        internal static List<XElement> BuildFillElements(IList<FillValue> fills)
         {
             var elements = new List<XElement>(fills.Count);
             for (var index = 0; index < fills.Count; index++)
@@ -118,7 +118,7 @@ namespace Aspose.Cells_FOSS
             }
             return elements;
         }
-        internal static List<XElement> BuildBorderElements(IReadOnlyList<BordersValue> borders)
+        internal static List<XElement> BuildBorderElements(IList<BordersValue> borders)
         {
             var elements = new List<XElement>(borders.Count);
             for (var index = 0; index < borders.Count; index++)
@@ -127,7 +127,7 @@ namespace Aspose.Cells_FOSS
             }
             return elements;
         }
-        internal static List<XElement> BuildCellFormatElements(IReadOnlyList<CellFormatValue> cellFormats)
+        internal static List<XElement> BuildCellFormatElements(IList<CellFormatValue> cellFormats)
         {
             var elements = new List<XElement>(cellFormats.Count);
             for (var index = 0; index < cellFormats.Count; index++)
@@ -136,7 +136,7 @@ namespace Aspose.Cells_FOSS
             }
             return elements;
         }
-        internal static List<XElement> BuildDifferentialFormatElements(IReadOnlyList<StyleValue> differentialFormats)
+        internal static List<XElement> BuildDifferentialFormatElements(IList<StyleValue> differentialFormats)
         {
             var elements = new List<XElement>(differentialFormats.Count);
             for (var index = 0; index < differentialFormats.Count; index++)
@@ -685,7 +685,7 @@ namespace Aspose.Cells_FOSS
             }
 
             var rgb = (string)colorElement.Attribute("rgb");
-            if (string.IsNullOrWhiteSpace(rgb))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(rgb))
             {
                 return default(ColorValue);
             }

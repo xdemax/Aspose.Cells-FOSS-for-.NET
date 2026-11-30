@@ -14,9 +14,9 @@ namespace Aspose.Cells_FOSS.InternalValidation
         /// <param name="workbookModel">The workbook model.</param>
         /// <param name="packageModel">The package model.</param>
         /// <returns>The validation message list.</returns>
-        public IReadOnlyList<ValidationMessage> ValidateForSave(object workbookModel, object packageModel)
+        public IList<ValidationMessage> ValidateForSave(object workbookModel, object packageModel)
         {
-            return Array.Empty<ValidationMessage>();
+            return Compat.ArrayCompat.Empty<ValidationMessage>();
         }
     }
 }

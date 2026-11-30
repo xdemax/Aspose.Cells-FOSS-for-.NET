@@ -14,7 +14,7 @@ namespace Aspose.Cells_FOSS.Rendering
             }
 
             var formatCode = NumberFormat.ResolveFormatCode(style.NumberFormat.Number, style.NumberFormat.Custom);
-            if (string.IsNullOrWhiteSpace(formatCode))
+            if (Compat.TextCompat.IsNullOrWhiteSpace(formatCode))
             {
                 return fallback;
             }
