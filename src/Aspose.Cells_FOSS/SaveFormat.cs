@@ -14,6 +14,13 @@ namespace Aspose.Cells_FOSS
         Xlsx,
 
         /// <summary>
+        /// Старый бинарный формат Excel (.xls). Чтение и запись не поддерживаются:
+        /// значение оставлено для совместимости исходного кода, сохранение
+        /// бросает исключение с объяснением.
+        /// </summary>
+        Excel97To2003,
+
+        /// <summary>
         /// Portable Document Format (.pdf), produced by the SkiaSharp-based renderer.
         /// </summary>
         Pdf

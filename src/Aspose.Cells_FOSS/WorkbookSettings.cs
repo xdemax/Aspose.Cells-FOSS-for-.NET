@@ -61,5 +61,15 @@ namespace Aspose.Cells_FOSS
                 _model.DisplayCulture = (CultureInfo)value.Clone();
             }
         }
+
+        /// <summary>
+        /// Помечать файл как «рекомендовано только для чтения». Пишется в
+        /// книгу как fileSharing/@readOnlyRecommended.
+        /// </summary>
+        public bool RecommendReadOnly
+        {
+            get { return _model.RecommendReadOnly; }
+            set { _model.RecommendReadOnly = value; }
+        }
     }
 }

@@ -339,6 +339,107 @@ namespace Aspose.Cells_FOSS
             return null;
         }
 
+        /// <summary>
+        /// Копирует содержимое другого листа: ячейки (значения, формулы,
+        /// оформление), объединения, ширины столбцов и высоты строк.
+        /// Имя листа не меняется.
+        /// </summary>
+        public void Copy(Worksheet source)
+        {
+            if (source == null) throw new ArgumentNullException("source");
+            if (ReferenceEquals(source, this))
+            {
+                return;
+            }
+
+            _model.Cells.Clear();
+            _model.MergeRegions.Clear();
+            _model.Columns.Clear();
+            _model.Rows.Clear();
+
+            foreach (var pair in source.Model.Cells)
+            {
+                _model.Cells.Add(new Core.CellAddress(pair.Key.RowIndex, pair.Key.ColumnIndex), pair.Value);
+            }
+
+            foreach (var merge in source.Model.MergeRegions)
+            {
+                _model.MergeRegions.Add(merge);
+            }
+
+            foreach (var column in source.Model.Columns)
+            {
+                _model.Columns.Add(column);
+            }
+
+            foreach (var row in source.Model.Rows)
+            {
+                _model.Rows.Add(row.Key, row.Value);
+            }
+
+            // Рисунки и диаграммы тоже переносятся: иначе на листе-приёмнике
+            // остались бы его собственные, а скопированные потерялись.
+            _model.Pictures.Clear();
+            foreach (var picture in source.Model.Pictures)
+            {
+                _model.Pictures.Add(ClonePicture(picture));
+            }
+
+            _model.Charts.Clear();
+            foreach (var chart in source.Model.Charts)
+            {
+                _model.Charts.Add(CloneChart(chart));
+            }
+        }
+
+        private static Core.PictureModel ClonePicture(Core.PictureModel source)
+        {
+            var clone = new Core.PictureModel
+            {
+                Name = source.Name,
+                UpperLeftRow = source.UpperLeftRow,
+                UpperLeftColumn = source.UpperLeftColumn,
+                UpperLeftRowOffset = source.UpperLeftRowOffset,
+                UpperLeftColumnOffset = source.UpperLeftColumnOffset,
+                LowerRightRow = source.LowerRightRow,
+                LowerRightColumn = source.LowerRightColumn,
+                LowerRightRowOffset = source.LowerRightRowOffset,
+                LowerRightColumnOffset = source.LowerRightColumnOffset,
+                ExtentCx = source.ExtentCx,
+                ExtentCy = source.ExtentCy,
+                ImageExtension = source.ImageExtension,
+                ImageData = source.ImageData,
+            };
+            return clone;
+        }
+
+        private static Core.ChartModel CloneChart(Core.ChartModel source)
+        {
+            var clone = new Core.ChartModel
+            {
+                Name = source.Name,
+                ChartType = source.ChartType,
+                UpperLeftRow = source.UpperLeftRow,
+                UpperLeftColumn = source.UpperLeftColumn,
+                UpperLeftRowOffset = source.UpperLeftRowOffset,
+                UpperLeftColumnOffset = source.UpperLeftColumnOffset,
+                LowerRightRow = source.LowerRightRow,
+                LowerRightColumn = source.LowerRightColumn,
+                LowerRightRowOffset = source.LowerRightRowOffset,
+                LowerRightColumnOffset = source.LowerRightColumnOffset,
+                ExtentCx = source.ExtentCx,
+                ExtentCy = source.ExtentCy,
+                RawChartXml = source.RawChartXml,
+                RawGraphicFrameXml = source.RawGraphicFrameXml,
+                IsChartEx = source.IsChartEx,
+            };
+            foreach (var companion in source.CompanionFiles)
+            {
+                clone.CompanionFiles.Add(companion);
+            }
+            return clone;
+        }
+
         /// <summary>Горизонтальные разрывы страниц (по строкам).</summary>
         public HorizontalPageBreakCollection HorizontalPageBreaks
         {

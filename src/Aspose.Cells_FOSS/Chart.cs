@@ -53,6 +53,24 @@ namespace Aspose.Cells_FOSS.Charts
             get { return new SeriesCollection(_model); }
         }
 
+        /// <summary>Заголовок диаграммы.</summary>
+        public ChartTitle Title
+        {
+            get { return new ChartTitle(_model); }
+        }
+
+        /// <summary>Ось категорий (для точечных — ось X).</summary>
+        public Axis CategoryAxis
+        {
+            get { return new Axis(_model, true); }
+        }
+
+        /// <summary>Ось значений (Y).</summary>
+        public Axis ValueAxis
+        {
+            get { return new Axis(_model, false); }
+        }
+
         /// <summary>Gets the chart display name.</summary>
         public string Name => _model.Name;
 

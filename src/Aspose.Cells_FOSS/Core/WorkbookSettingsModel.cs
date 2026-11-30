@@ -15,6 +15,9 @@ namespace Aspose.Cells_FOSS.Core
         /// </summary>
         public DateSystem DateSystem { get; set; } = DateSystem.Windows1900;
 
+        /// <summary>Помечать ли файл как «рекомендовано только для чтения».</summary>
+        public bool RecommendReadOnly { get; set; }
+
         /// <summary>
         /// Gets or sets the display culture.
         /// </summary>

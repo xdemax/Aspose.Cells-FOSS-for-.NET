@@ -33,6 +33,20 @@ namespace Aspose.Cells_FOSS
             _address = address;
         }
 
+        /// <summary>Логическое значение ячейки (аналог Aspose.Cells).</summary>
+        public bool BoolValue
+        {
+            get
+            {
+                var value = Value;
+                if (value is bool) return (bool)value;
+                if (value == null) return false;
+                bool parsed;
+                return bool.TryParse(Convert.ToString(value), out parsed) && parsed;
+            }
+            set { Value = value; }
+        }
+
         /// <summary>Номер строки (ноль — первая).</summary>
         public int Row { get { return _address.RowIndex; } }
 

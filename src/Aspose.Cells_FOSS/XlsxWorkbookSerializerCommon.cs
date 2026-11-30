@@ -206,6 +206,12 @@ namespace Aspose.Cells_FOSS
                 workbook.Add(workbookProperties);
             }
 
+            if (model.Settings.RecommendReadOnly)
+            {
+                workbook.Add(new XElement(MainNs + "fileSharing",
+                    new XAttribute("readOnlyRecommended", "1")));
+            }
+
             var workbookProtection = BuildWorkbookProtectionElement(model);
             if (workbookProtection != null)
             {

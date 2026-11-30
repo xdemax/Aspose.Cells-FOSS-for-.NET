@@ -186,6 +186,200 @@ namespace Aspose.Cells_FOSS
             }
         }
 
+        /// <summary>Высота строки в пунктах (по умолчанию 15).</summary>
+        public double GetRowHeight(int row)
+        {
+            Core.RowModel model;
+            if (_worksheet.Model.Rows.TryGetValue(row, out model) && model.Height.HasValue)
+            {
+                return model.Height.Value;
+            }
+            return 15.0;
+        }
+
+        /// <summary>Задаёт высоту строки в пунктах.</summary>
+        public void SetRowHeight(int row, double height)
+        {
+            Rows[row].Height = height;
+        }
+
+        /// <summary>
+        /// Вставляет пустую строку: ячейки, объединения и высоты строк ниже
+        /// сдвигаются вниз.
+        /// </summary>
+        public void InsertRow(int rowIndex)
+        {
+            if (rowIndex < 0) throw new CellsException("Row index must be non-negative.");
+
+            var model = _worksheet.Model;
+            var moved = new System.Collections.Generic.Dictionary<Core.CellAddress, Core.CellRecord>();
+            foreach (var pair in model.Cells)
+            {
+                var address = pair.Key;
+                var newRow = address.RowIndex >= rowIndex ? address.RowIndex + 1 : address.RowIndex;
+                moved.Add(new Core.CellAddress(newRow, address.ColumnIndex), pair.Value);
+            }
+            model.Cells.Clear();
+            foreach (var pair in moved)
+            {
+                model.Cells.Add(pair.Key, pair.Value);
+            }
+
+            var insertedMerges = new System.Collections.Generic.List<Core.MergeRegion>(model.MergeRegions.Count);
+            foreach (var merge in model.MergeRegions)
+            {
+                if (merge.FirstRow >= rowIndex)
+                {
+                    insertedMerges.Add(new Core.MergeRegion(merge.FirstRow + 1, merge.FirstColumn,
+                        merge.TotalRows, merge.TotalColumns));
+                }
+                else if (merge.FirstRow + merge.TotalRows > rowIndex)
+                {
+                    // Вставленная строка попала внутрь объединения — оно становится выше.
+                    insertedMerges.Add(new Core.MergeRegion(merge.FirstRow, merge.FirstColumn,
+                        merge.TotalRows + 1, merge.TotalColumns));
+                }
+                else
+                {
+                    insertedMerges.Add(merge);
+                }
+            }
+            model.MergeRegions.Clear();
+            model.MergeRegions.AddRange(insertedMerges);
+
+            var rows = new System.Collections.Generic.Dictionary<int, Core.RowModel>();
+            foreach (var pair in model.Rows)
+            {
+                rows.Add(pair.Key >= rowIndex ? pair.Key + 1 : pair.Key, pair.Value);
+            }
+            model.Rows.Clear();
+            foreach (var pair in rows)
+            {
+                model.Rows.Add(pair.Key, pair.Value);
+            }
+        }
+
+        /// <summary>
+        /// Копирует строку: значения, формулы, оформление и высоту.
+        /// </summary>
+        public void CopyRow(Cells sourceCells, int sourceRowIndex, int destinationRowIndex)
+        {
+            if (sourceCells == null) throw new ArgumentNullException("sourceCells");
+
+            var source = sourceCells._worksheet;
+
+            // Снимок строки: копирование может идти в тот же лист, а менять
+            // коллекцию во время её перебора нельзя.
+            var row = new System.Collections.Generic.List<Core.CellAddress>();
+            foreach (var pair in source.Model.Cells)
+            {
+                if (pair.Key.RowIndex == sourceRowIndex)
+                {
+                    row.Add(pair.Key);
+                }
+            }
+            row.Sort((left, right) => left.ColumnIndex.CompareTo(right.ColumnIndex));
+
+            foreach (var address in row)
+            {
+                var pair = new System.Collections.Generic.KeyValuePair<Core.CellAddress, Core.CellRecord>(
+                    address, source.Model.Cells[address]);
+
+                var from = new Cell(source, pair.Key);
+                var to = new Cell(_worksheet, new Core.CellAddress(destinationRowIndex, pair.Key.ColumnIndex));
+
+                var formula = from.Formula;
+                if (!string.IsNullOrEmpty(formula))
+                {
+                    to.Formula = formula;
+                }
+                else
+                {
+                    to.Value = from.Value;
+                }
+                to.SetStyle(from.GetStyle());
+            }
+
+            var height = sourceCells.GetRowHeight(sourceRowIndex);
+            SetRowHeight(destinationRowIndex, height);
+        }
+
+        /// <summary>
+        /// Удаляет столбцы: ячейки справа сдвигаются влево, объединения и
+        /// ширины столбцов корректируются.
+        /// </summary>
+        public void DeleteColumns(int columnIndex, int totalColumns, bool updateReference)
+        {
+            if (columnIndex < 0) throw new CellsException("Column index must be non-negative.");
+            if (totalColumns <= 0) throw new CellsException("Column count must be positive.");
+
+            var lastDeleted = columnIndex + totalColumns - 1;
+            var model = _worksheet.Model;
+
+            var kept = new System.Collections.Generic.Dictionary<Core.CellAddress, Core.CellRecord>();
+            foreach (var pair in model.Cells)
+            {
+                var column = pair.Key.ColumnIndex;
+                if (column >= columnIndex && column <= lastDeleted)
+                {
+                    continue;
+                }
+                var newColumn = column > lastDeleted ? column - totalColumns : column;
+                kept.Add(new Core.CellAddress(pair.Key.RowIndex, newColumn), pair.Value);
+            }
+            model.Cells.Clear();
+            foreach (var pair in kept)
+            {
+                model.Cells.Add(pair.Key, pair.Value);
+            }
+
+            var survivingMerges = new System.Collections.Generic.List<Core.MergeRegion>(model.MergeRegions.Count);
+            foreach (var merge in model.MergeRegions)
+            {
+                var start = merge.FirstColumn;
+                var end = merge.FirstColumn + merge.TotalColumns - 1;
+
+                if (start >= columnIndex && end <= lastDeleted)
+                {
+                    continue;   // объединение целиком внутри удалённых столбцов
+                }
+
+                if (start > lastDeleted) start -= totalColumns;
+                else if (start >= columnIndex) start = columnIndex;
+
+                if (end > lastDeleted) end -= totalColumns;
+                else if (end >= columnIndex) end = columnIndex - 1;
+
+                if (end < start)
+                {
+                    continue;
+                }
+                survivingMerges.Add(new Core.MergeRegion(merge.FirstRow, start,
+                    merge.TotalRows, end - start + 1));
+            }
+            model.MergeRegions.Clear();
+            model.MergeRegions.AddRange(survivingMerges);
+
+            for (var i = model.Columns.Count - 1; i >= 0; i--)
+            {
+                var column = model.Columns[i];
+                if (column.MinColumnIndex > lastDeleted)
+                {
+                    column.MinColumnIndex -= totalColumns;
+                    column.MaxColumnIndex -= totalColumns;
+                }
+                else if (column.MaxColumnIndex >= columnIndex)
+                {
+                    column.MaxColumnIndex = System.Math.Max(column.MinColumnIndex - 1,
+                        column.MaxColumnIndex - totalColumns);
+                    if (column.MaxColumnIndex < column.MinColumnIndex)
+                    {
+                        model.Columns.RemoveAt(i);
+                    }
+                }
+            }
+        }
+
         /// <summary>
         /// Создаёт диапазон по адресу вида "A1:AD5".
         /// </summary>

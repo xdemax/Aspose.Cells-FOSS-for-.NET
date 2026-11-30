@@ -71,6 +71,25 @@ namespace Aspose.Cells_FOSS
         }
 
         /// <summary>
+        /// Вставляет картинку из потока, привязывая её к одной ячейке.
+        /// </summary>
+        public int Add(int upperLeftRow, int upperLeftColumn, Stream stream)
+        {
+            return Add(upperLeftRow, upperLeftColumn, upperLeftRow, upperLeftColumn, stream);
+        }
+
+        /// <summary>
+        /// Вставляет картинку из потока с заданным размером в пикселях.
+        /// </summary>
+        public int Add(int upperLeftRow, int upperLeftColumn, Stream stream, int width, int height)
+        {
+            var index = Add(upperLeftRow, upperLeftColumn, upperLeftRow, upperLeftColumn, stream);
+            _models[index].ExtentCx = width * 9525L;   // EMU на пиксель при 96 DPI
+            _models[index].ExtentCy = height * 9525L;
+            return index;
+        }
+
+        /// <summary>
         /// Adds a picture to the worksheet from raw image bytes and returns its index.
         /// </summary>
         public int Add(int upperLeftRow, int upperLeftColumn, int lowerRightRow, int lowerRightColumn, byte[] imageData)

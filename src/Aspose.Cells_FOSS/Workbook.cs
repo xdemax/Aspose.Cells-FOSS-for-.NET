@@ -319,5 +319,15 @@ namespace Aspose.Cells_FOSS
                 throw new WorkbookLoadException("Failed to load XLSX workbook.", exception);
             }
         }
+
+        /// <summary>
+        /// Пересчитывает формулы. В этой реализации расчётного движка нет:
+        /// формулы записываются в файл, а Excel пересчитывает их при открытии
+        /// (в книге выставляется fullCalcOnLoad). Метод нужен для совместимости
+        /// с кодом, который его вызывает.
+        /// </summary>
+        public void CalculateFormula()
+        {
+        }
     }
 }
