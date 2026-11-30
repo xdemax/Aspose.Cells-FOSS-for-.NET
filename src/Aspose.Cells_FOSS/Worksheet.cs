@@ -339,6 +339,18 @@ namespace Aspose.Cells_FOSS
             return null;
         }
 
+        /// <summary>Горизонтальные разрывы страниц (по строкам).</summary>
+        public HorizontalPageBreakCollection HorizontalPageBreaks
+        {
+            get { return new HorizontalPageBreakCollection(_model.PageSetup.HorizontalPageBreaks); }
+        }
+
+        /// <summary>Вертикальные разрывы страниц (по столбцам).</summary>
+        public VerticalPageBreakCollection VerticalPageBreaks
+        {
+            get { return new VerticalPageBreakCollection(_model.PageSetup.VerticalPageBreaks); }
+        }
+
         public Cells Cells
         {
             get
