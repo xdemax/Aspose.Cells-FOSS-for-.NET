@@ -134,6 +134,13 @@ namespace Aspose.Cells_FOSS
         /// <summary>
         /// Gets or sets whether text wraps within the cell.
         /// </summary>
+        /// <summary>Псевдоним WrapText в терминах Aspose.Cells.</summary>
+        public bool IsTextWrapped
+        {
+            get { return WrapText; }
+            set { WrapText = value; }
+        }
+
         public bool WrapText { get; set; }
 
         /// <summary>

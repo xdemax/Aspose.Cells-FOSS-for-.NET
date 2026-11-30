@@ -20,6 +20,41 @@ namespace Aspose.Cells_FOSS
         }
 
         /// <summary>
+        /// Стиль колонки по умолчанию (как Aspose.Cells: ячейки без
+        /// собственного стиля наследуют его при записи).
+        /// </summary>
+        public Style Style
+        {
+            get
+            {
+                var model = FindModel();
+                if (model != null && model.Style != null)
+                {
+                    return Aspose.Cells_FOSS.Style.FromCore(model.Style.Clone());
+                }
+                return Aspose.Cells_FOSS.Style.FromCore(
+                    _worksheet.Workbook.Model.DefaultStyle.Clone());
+            }
+            set
+            {
+                if (value == null) throw new ArgumentNullException("value");
+                var model = GetOrCreateModel();
+                model.Style = value.ToCore();
+            }
+        }
+
+        /// <summary>
+        /// Применяет стиль к колонке. В текущей реализации учитывается
+        /// целиком: частичное применение по StyleFlag не поддерживается.
+        /// </summary>
+        public void ApplyStyle(Style style, StyleFlag flag)
+        {
+            if (style == null) throw new ArgumentNullException("style");
+            var model = GetOrCreateModel();
+            model.Style = style.ToCore();
+        }
+
+        /// <summary>
         /// Gets or sets the width.
         /// </summary>
         public double? Width

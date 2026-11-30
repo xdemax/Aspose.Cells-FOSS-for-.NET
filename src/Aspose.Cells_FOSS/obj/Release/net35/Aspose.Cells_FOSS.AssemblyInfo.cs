@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCopyrightAttribute("Copyright © 2026 Aspose")]
 [assembly: System.Reflection.AssemblyDescriptionAttribute("FOSS package for Aspose.Cells-compatible APIs.")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("26.10.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("26.10.0.0+f71fe5595ebdaf16e2e0a7d7c8224f399b54c4e2")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("26.10.0.0+7ea026bd427b497a787090b45fec9eda6729ad13")]
 [assembly: System.Reflection.AssemblyProductAttribute("Aspose.Cells.FOSS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Aspose.Cells.FOSS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("26.10.0.0")]

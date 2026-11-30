@@ -60,6 +60,42 @@ namespace Aspose.Cells_FOSS
         /// <param name="g">The g.</param>
         /// <param name="b">The b.</param>
         /// <returns>The color.</returns>
+        /// <summary>Чёрный цвет.</summary>
+        public static Color Black { get { return FromArgb(255, 0, 0, 0); } }
+
+        /// <summary>Белый цвет.</summary>
+        public static Color White { get { return FromArgb(255, 255, 255, 255); } }
+
+        /// <summary>Красный цвет.</summary>
+        public static Color Red { get { return FromArgb(255, 255, 0, 0); } }
+
+        /// <summary>Зелёный цвет.</summary>
+        public static Color Green { get { return FromArgb(255, 0, 128, 0); } }
+
+        /// <summary>Синий цвет.</summary>
+        public static Color Blue { get { return FromArgb(255, 0, 0, 255); } }
+
+        /// <summary>Жёлтый цвет.</summary>
+        public static Color Yellow { get { return FromArgb(255, 255, 255, 0); } }
+
+        /// <summary>Серый цвет.</summary>
+        public static Color Gray { get { return FromArgb(255, 128, 128, 128); } }
+
+        /// <summary>Прозрачный цвет.</summary>
+        public static Color Transparent { get { return FromArgb(0, 255, 255, 255); } }
+
+        /// <summary>Совместимость с System.Drawing.Color.</summary>
+        public static implicit operator Color(System.Drawing.Color value)
+        {
+            return FromArgb(value.A, value.R, value.G, value.B);
+        }
+
+        /// <summary>Совместимость с System.Drawing.Color.</summary>
+        public static implicit operator System.Drawing.Color(Color value)
+        {
+            return System.Drawing.Color.FromArgb(value.A, value.R, value.G, value.B);
+        }
+
         public static Color FromArgb(int a, int r, int g, int b)
         {
             return new Color((byte)a, (byte)r, (byte)g, (byte)b);

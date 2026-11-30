@@ -33,6 +33,22 @@ namespace Aspose.Cells_FOSS
             _address = address;
         }
 
+        /// <summary>Номер строки (ноль — первая).</summary>
+        public int Row { get { return _address.RowIndex; } }
+
+        /// <summary>Номер столбца (ноль — первый).</summary>
+        public int Column { get { return _address.ColumnIndex; } }
+
+        /// <summary>
+        /// Стиль ячейки. Как и в Aspose.Cells, геттер возвращает копию:
+        /// чтобы изменить оформление, присвойте стиль обратно.
+        /// </summary>
+        public Style Style
+        {
+            get { return GetStyle(); }
+            set { SetStyle(value); }
+        }
+
         /// <summary>
         /// Gets or sets the logical cell value.
         /// </summary>
@@ -44,7 +60,14 @@ namespace Aspose.Cells_FOSS
             get
             {
                 var record = TryGetRecord();
-                return record?.Value;
+                // Aspose.Cells возвращает числа как double; внутри модели они
+                // хранятся как decimal (точность при записи).
+                var value = record?.Value;
+                if (value is decimal)
+                {
+                    return (double)(decimal)value;
+                }
+                return value;
             }
             set
             {

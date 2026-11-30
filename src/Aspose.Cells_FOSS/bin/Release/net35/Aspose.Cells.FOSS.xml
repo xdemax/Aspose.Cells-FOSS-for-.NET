@@ -298,6 +298,12 @@
             Clears the current state.
             </summary>
         </member>
+        <member name="P:Aspose.Cells_FOSS.AutoFitterOptions.AutoFitMergedCells">
+            <summary>Учитывать объединённые ячейки.</summary>
+        </member>
+        <member name="P:Aspose.Cells_FOSS.AutoFitterOptions.OnlyAuto">
+            <summary>Подбирать только для видимых строк.</summary>
+        </member>
         <member name="T:Aspose.Cells_FOSS.AutoShapeType">
             <summary>
             Specifies the type of an auto shape (preset geometry).
@@ -617,6 +623,18 @@
              </code>
              </example>
         </member>
+        <member name="P:Aspose.Cells_FOSS.Cell.Row">
+            <summary>Номер строки (ноль — первая).</summary>
+        </member>
+        <member name="P:Aspose.Cells_FOSS.Cell.Column">
+            <summary>Номер столбца (ноль — первый).</summary>
+        </member>
+        <member name="P:Aspose.Cells_FOSS.Cell.Style">
+            <summary>
+            Стиль ячейки. Как и в Aspose.Cells, геттер возвращает копию:
+            чтобы изменить оформление, присвойте стиль обратно.
+            </summary>
+        </member>
         <member name="P:Aspose.Cells_FOSS.Cell.Value">
             <summary>
             Gets or sets the logical cell value.
@@ -884,9 +902,21 @@
             Gets the current merged-cell regions in worksheet order.
             </summary>
         </member>
-        <member name="M:Aspose.Cells_FOSS.Cells.Merge(System.Int32,System.Int32,System.Int32,System.Int32)">
+        <member name="M:Aspose.Cells_FOSS.Cells.Find(System.String,Aspose.Cells_FOSS.Cell,Aspose.Cells_FOSS.FindOptions)">
             <summary>
             Merges a rectangular cell region using zero-based coordinates.
+            </summary>
+            <summary>
+            Ищет ячейку по значению или формуле.
+            </summary>
+            <param name="what">Что искать.</param>
+            <param name="previousCell">Ячейка, после которой продолжать поиск (может быть null).</param>
+            <param name="options">Параметры поиска; null — искать по значениям, полное совпадение.</param>
+            <returns>Найденная ячейка или null.</returns>
+        </member>
+        <member name="M:Aspose.Cells_FOSS.Cells.CreateRange(System.String)">
+            <summary>
+            Создаёт диапазон по адресу вида "A1:AD5".
             </summary>
         </member>
         <member name="T:Aspose.Cells_FOSS.CellsException">
@@ -1139,7 +1169,7 @@
             Gets the empty.
             </summary>
         </member>
-        <member name="M:Aspose.Cells_FOSS.Color.FromArgb(System.Int32,System.Int32,System.Int32,System.Int32)">
+        <member name="P:Aspose.Cells_FOSS.Color.Black">
             <summary>
             Creates a color from ARGB components.
             </summary>
@@ -1148,6 +1178,34 @@
             <param name="g">The g.</param>
             <param name="b">The b.</param>
             <returns>The color.</returns>
+            <summary>Чёрный цвет.</summary>
+        </member>
+        <member name="P:Aspose.Cells_FOSS.Color.White">
+            <summary>Белый цвет.</summary>
+        </member>
+        <member name="P:Aspose.Cells_FOSS.Color.Red">
+            <summary>Красный цвет.</summary>
+        </member>
+        <member name="P:Aspose.Cells_FOSS.Color.Green">
+            <summary>Зелёный цвет.</summary>
+        </member>
+        <member name="P:Aspose.Cells_FOSS.Color.Blue">
+            <summary>Синий цвет.</summary>
+        </member>
+        <member name="P:Aspose.Cells_FOSS.Color.Yellow">
+            <summary>Жёлтый цвет.</summary>
+        </member>
+        <member name="P:Aspose.Cells_FOSS.Color.Gray">
+            <summary>Серый цвет.</summary>
+        </member>
+        <member name="P:Aspose.Cells_FOSS.Color.Transparent">
+            <summary>Прозрачный цвет.</summary>
+        </member>
+        <member name="M:Aspose.Cells_FOSS.Color.op_Implicit(System.Drawing.Color)~Aspose.Cells_FOSS.Color">
+            <summary>Совместимость с System.Drawing.Color.</summary>
+        </member>
+        <member name="M:Aspose.Cells_FOSS.Color.op_Implicit(Aspose.Cells_FOSS.Color)~System.Drawing.Color">
+            <summary>Совместимость с System.Drawing.Color.</summary>
         </member>
         <member name="M:Aspose.Cells_FOSS.Color.Equals(Aspose.Cells_FOSS.Color)">
             <summary>
@@ -1172,6 +1230,18 @@
         <member name="T:Aspose.Cells_FOSS.Column">
             <summary>
             Represents column.
+            </summary>
+        </member>
+        <member name="P:Aspose.Cells_FOSS.Column.Style">
+            <summary>
+            Стиль колонки по умолчанию (как Aspose.Cells: ячейки без
+            собственного стиля наследуют его при записи).
+            </summary>
+        </member>
+        <member name="M:Aspose.Cells_FOSS.Column.ApplyStyle(Aspose.Cells_FOSS.Style,Aspose.Cells_FOSS.StyleFlag)">
+            <summary>
+            Применяет стиль к колонке. В текущей реализации учитывается
+            целиком: частичное применение по StyleFlag не поддерживается.
             </summary>
         </member>
         <member name="P:Aspose.Cells_FOSS.Column.Width">
@@ -1323,6 +1393,28 @@
         </member>
         <member name="T:Aspose.Cells_FOSS.Compat.GuidCompat">
             <summary>Замена Guid.TryParse (.NET 4.0).</summary>
+        </member>
+        <member name="T:Aspose.Cells_FOSS.TextAlignmentType">
+            <summary>
+            Выравнивание как в Aspose.Cells: одно значение используется и для
+            горизонтали, и для вертикали. Каждая константа несёт оба смысла,
+            поэтому неявное преобразование даёт правильный результат в обоих случаях.
+            </summary>
+        </member>
+        <member name="T:Aspose.Cells_FOSS.BackgroundType">
+            <summary>Тип заливки в терминах Aspose.Cells (BackgroundType).</summary>
+        </member>
+        <member name="T:Aspose.Cells_FOSS.CellBorderType">
+            <summary>Тип границы в терминах Aspose.Cells (CellBorderType).</summary>
+        </member>
+        <member name="T:Aspose.Cells_FOSS.LookInType">
+            <summary>Где искать при поиске по ячейкам.</summary>
+        </member>
+        <member name="T:Aspose.Cells_FOSS.LookAtType">
+            <summary>Как сравнивать найденное значение.</summary>
+        </member>
+        <member name="T:Aspose.Cells_FOSS.FindOptions">
+            <summary>Параметры поиска по ячейкам (аналог Aspose.Cells.FindOptions).</summary>
         </member>
         <member name="T:Aspose.Cells_FOSS.ConditionalFormattingCollection">
             <summary>
@@ -4664,11 +4756,15 @@
             Aspose-compatible property name.
             </summary>
         </member>
-        <member name="P:Aspose.Cells_FOSS.Font.IsItalic">
+        <member name="P:Aspose.Cells_FOSS.Font.Bold">
             <summary>
             Gets or sets a value indicating whether italic.
             Aspose-compatible property name.
             </summary>
+            <summary>Псевдоним IsBold в терминах Aspose.Cells.</summary>
+        </member>
+        <member name="P:Aspose.Cells_FOSS.Font.Italic">
+            <summary>Псевдоним IsItalic в терминах Aspose.Cells.</summary>
         </member>
         <member name="P:Aspose.Cells_FOSS.Font.IsStrikeout">
             <summary>
@@ -6056,6 +6152,20 @@
             Removes the picture at the specified zero-based index.
             </summary>
         </member>
+        <member name="M:Aspose.Cells_FOSS.Range.SetOutlineBorders(Aspose.Cells_FOSS.CellBorderType,Aspose.Cells_FOSS.Color)">
+            <summary>
+            Ставит рамку по периметру диапазона.
+            </summary>
+        </member>
+        <member name="M:Aspose.Cells_FOSS.Range.Copy(Aspose.Cells_FOSS.Range)">
+            <summary>
+            Копирует значения, формулы и стили из другого диапазона.
+            Размеры диапазонов должны совпадать.
+            </summary>
+        </member>
+        <member name="M:Aspose.Cells_FOSS.Range.Merge">
+            <summary>Объединяет диапазон в одну ячейку.</summary>
+        </member>
         <member name="T:Aspose.Cells_FOSS.Row">
             <summary>
             Represents row.
@@ -6334,10 +6444,11 @@
             Gets or sets the vertical alignment.
             </summary>
         </member>
-        <member name="P:Aspose.Cells_FOSS.Style.WrapText">
+        <member name="P:Aspose.Cells_FOSS.Style.IsTextWrapped">
             <summary>
             Gets or sets whether text wraps within the cell.
             </summary>
+            <summary>Псевдоним WrapText в терминах Aspose.Cells.</summary>
         </member>
         <member name="P:Aspose.Cells_FOSS.Style.IndentLevel">
             <summary>
@@ -7146,10 +7257,26 @@
              </code>
              </example>
         </member>
-        <member name="P:Aspose.Cells_FOSS.Worksheet.Cells">
+        <member name="P:Aspose.Cells_FOSS.Worksheet.Index">
             <summary>
             Gets the cell grid facade for the worksheet.
             </summary>
+            <summary>Позиция листа в книге (ноль — первый).</summary>
+        </member>
+        <member name="M:Aspose.Cells_FOSS.Worksheet.Dispose">
+            <summary>
+            Освобождает ресурсы. Данные хранятся в книге, поэтому освобождать
+            нечего — метод нужен для совместимости с Aspose.Cells.
+            </summary>
+        </member>
+        <member name="M:Aspose.Cells_FOSS.Worksheet.AutoFitRow(System.Int32)">
+            <summary>
+            Подбирает высоту строки под содержимое (приближённо: по числу
+            переносов текста и ширине столбцов).
+            </summary>
+        </member>
+        <member name="M:Aspose.Cells_FOSS.Worksheet.AutoFitRows(Aspose.Cells_FOSS.AutoFitterOptions)">
+            <summary>Подбирает высоту всех использованных строк.</summary>
         </member>
         <member name="P:Aspose.Cells_FOSS.Worksheet.Hyperlinks">
             <summary>

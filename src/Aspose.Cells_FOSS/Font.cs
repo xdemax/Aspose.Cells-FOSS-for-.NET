@@ -44,6 +44,20 @@ namespace Aspose.Cells_FOSS
         /// Gets or sets a value indicating whether italic.
         /// Aspose-compatible property name.
         /// </summary>
+        /// <summary>Псевдоним IsBold в терминах Aspose.Cells.</summary>
+        public bool Bold
+        {
+            get { return IsBold; }
+            set { IsBold = value; }
+        }
+
+        /// <summary>Псевдоним IsItalic в терминах Aspose.Cells.</summary>
+        public bool Italic
+        {
+            get { return IsItalic; }
+            set { IsItalic = value; }
+        }
+
         public bool IsItalic { get; set; }
         /// <summary>
         /// Gets or sets a value indicating whether single strikeout.

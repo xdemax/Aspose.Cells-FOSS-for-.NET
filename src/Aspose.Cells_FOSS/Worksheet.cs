@@ -248,6 +248,97 @@ namespace Aspose.Cells_FOSS
         /// <summary>
         /// Gets the cell grid facade for the worksheet.
         /// </summary>
+        /// <summary>Позиция листа в книге (ноль — первый).</summary>
+        public int Index
+        {
+            get
+            {
+                var worksheets = _workbook.Model.Worksheets;
+                for (var i = 0; i < worksheets.Count; i++)
+                {
+                    if (ReferenceEquals(worksheets[i], _model))
+                    {
+                        return i;
+                    }
+                }
+                return -1;
+            }
+        }
+
+        /// <summary>
+        /// Освобождает ресурсы. Данные хранятся в книге, поэтому освобождать
+        /// нечего — метод нужен для совместимости с Aspose.Cells.
+        /// </summary>
+        public void Dispose()
+        {
+        }
+
+        /// <summary>
+        /// Подбирает высоту строки под содержимое (приближённо: по числу
+        /// переносов текста и ширине столбцов).
+        /// </summary>
+        public void AutoFitRow(int rowIndex)
+        {
+            if (rowIndex < 0) throw new CellsException("Row index must be non-negative.");
+
+            const double defaultWidth = 8.43;
+            const double lineHeight = 15.0;
+            var lines = 1;
+
+            foreach (var pair in _model.Cells)
+            {
+                if (pair.Key.RowIndex != rowIndex) continue;
+                var text = new Cell(this, pair.Key).DisplayStringValue;
+                if (string.IsNullOrEmpty(text)) continue;
+
+                var width = defaultWidth;
+                var columnModel = FindColumnModel(pair.Key.ColumnIndex);
+                if (columnModel != null && columnModel.Width.HasValue && columnModel.Width.Value > 0)
+                {
+                    width = columnModel.Width.Value;
+                }
+
+                var cellLines = 1;
+                foreach (var part in text.Split('\n'))
+                {
+                    var needed = (int)Math.Ceiling(part.Length / Math.Max(width, 1.0));
+                    if (needed < 1) needed = 1;
+                    cellLines += needed - 1;
+                }
+                if (cellLines > lines) lines = cellLines;
+            }
+
+            Cells.Rows[rowIndex].Height = lines * lineHeight;
+        }
+
+        /// <summary>Подбирает высоту всех использованных строк.</summary>
+        public void AutoFitRows(AutoFitterOptions options)
+        {
+            var rows = new System.Collections.Generic.List<int>();
+            foreach (var pair in _model.Cells)
+            {
+                if (!rows.Contains(pair.Key.RowIndex)) rows.Add(pair.Key.RowIndex);
+            }
+            rows.Sort();
+            foreach (var row in rows)
+            {
+                AutoFitRow(row);
+            }
+        }
+
+        private Core.ColumnRangeModel FindColumnModel(int columnIndex)
+        {
+            foreach (var range in _model.Columns)
+            {
+                if (columnIndex >= range.MinColumnIndex &&
+                    columnIndex <= range.MaxColumnIndex)
+                {
+                    return range;
+                }
+            }
+            return null;
+        }
+
         public Cells Cells
         {
             get

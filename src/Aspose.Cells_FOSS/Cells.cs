@@ -121,6 +121,102 @@ namespace Aspose.Cells_FOSS
         /// <summary>
         /// Merges a rectangular cell region using zero-based coordinates.
         /// </summary>
+        /// <summary>
+        /// Ищет ячейку по значению или формуле.
+        /// </summary>
+        /// <param name="what">Что искать.</param>
+        /// <param name="previousCell">Ячейка, после которой продолжать поиск (может быть null).</param>
+        /// <param name="options">Параметры поиска; null — искать по значениям, полное совпадение.</param>
+        /// <returns>Найденная ячейка или null.</returns>
+        public Cell Find(string what, Cell previousCell, FindOptions options)
+        {
+            if (what == null) throw new ArgumentNullException("what");
+
+            var settings = options ?? new FindOptions();
+            var entries = new System.Collections.Generic.List<Core.CellAddress>(
+                _worksheet.Model.Cells.Keys);
+            entries.Sort(delegate(Core.CellAddress left, Core.CellAddress right)
+            {
+                if (left.RowIndex != right.RowIndex) return left.RowIndex.CompareTo(right.RowIndex);
+                return left.ColumnIndex.CompareTo(right.ColumnIndex);
+            });
+
+            var startAfter = previousCell == null;
+            foreach (var address in entries)
+            {
+                if (!startAfter)
+                {
+                    if (previousCell != null &&
+                        address.RowIndex == previousCell.Row && address.ColumnIndex == previousCell.Column)
+                    {
+                        startAfter = true;
+                    }
+                    continue;
+                }
+
+                var cell = new Cell(_worksheet, address);
+                var text = settings.LookInType == LookInType.Formulas
+                    ? (cell.Formula ?? string.Empty)
+                    : cell.DisplayStringValue;
+                if (text == null) continue;
+
+                if (Matches(text, what, settings.LookAtType, settings.CaseSensitive))
+                {
+                    return cell;
+                }
+            }
+            return null;
+        }
+
+        private static bool Matches(string text, string what, LookAtType lookAt, bool caseSensitive)
+        {
+            var comparison = caseSensitive
+                ? StringComparison.Ordinal
+                : StringComparison.OrdinalIgnoreCase;
+            switch (lookAt)
+            {
+                case LookAtType.Contains:
+                    return text.IndexOf(what, comparison) >= 0;
+                case LookAtType.StartWith:
+                    return text.StartsWith(what, comparison);
+                case LookAtType.EndWith:
+                    return text.EndsWith(what, comparison);
+                default:
+                    return string.Equals(text, what, comparison);
+            }
+        }
+
+        /// <summary>
+        /// Создаёт диапазон по адресу вида "A1:AD5".
+        /// </summary>
+        public Range CreateRange(string range)
+        {
+            if (range == null) throw new ArgumentNullException("range");
+            var parts = range.Split(':');
+            if (parts.Length != 2)
+            {
+                throw new CellsException("Range address must look like A1:B2.");
+            }
+
+            Core.CellAddress from;
+            Core.CellAddress to;
+            try
+            {
+                from = Core.CellAddress.Parse(parts[0]);
+                to = Core.CellAddress.Parse(parts[1]);
+            }
+            catch (ArgumentException exception)
+            {
+                throw new CellsException(exception.Message, exception);
+            }
+
+            var firstRow = Math.Min(from.RowIndex, to.RowIndex);
+            var firstColumn = Math.Min(from.ColumnIndex, to.ColumnIndex);
+            var rowCount = Math.Abs(to.RowIndex - from.RowIndex) + 1;
+            var columnCount = Math.Abs(to.ColumnIndex - from.ColumnIndex) + 1;
+            return new Range(_worksheet, firstRow, firstColumn, rowCount, columnCount);
+        }
+
         public void Merge(int firstRow, int firstColumn, int totalRows, int totalColumns)
         {
             if (firstRow < 0 || firstColumn < 0) throw new CellsException("Merge origin indices must be non-negative.");
