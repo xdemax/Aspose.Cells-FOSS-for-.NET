@@ -257,6 +257,37 @@ namespace Aspose.Cells_FOSS
             {
                 model.Rows.Add(pair.Key, pair.Value);
             }
+
+            // 01.12.2026: Excel при вставке строки наследует оформление строки
+            // выше. Без этого вставленные строки получали «пустой» стиль: пропадали
+            // рамки, центровка, шрифт и числовой формат (в рапорте часы выглядели
+            // как 0,166666672 вместо 0,17, а галочки — как «û»).
+            int sourceRow = rowIndex - 1;
+            if (sourceRow >= 0)
+            {
+                var inherited = new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<int, Core.CellRecord>>();
+                foreach (var pair in model.Cells)
+                {
+                    if (pair.Key.RowIndex == sourceRow)
+                    {
+                        var blank = new Core.CellRecord();
+                        blank.Style = pair.Value.Style;
+                        blank.Kind = Core.CellValueKind.Blank;
+                        inherited.Add(new System.Collections.Generic.KeyValuePair<int, Core.CellRecord>(
+                            pair.Key.ColumnIndex, blank));
+                    }
+                }
+                foreach (var pair in inherited)
+                {
+                    model.Cells[new Core.CellAddress(rowIndex, pair.Key)] = pair.Value;
+                }
+
+                Core.RowModel sourceRowModel;
+                if (model.Rows.TryGetValue(sourceRow, out sourceRowModel))
+                {
+                    model.Rows[rowIndex] = sourceRowModel;
+                }
+            }
         }
 
         /// <summary>
