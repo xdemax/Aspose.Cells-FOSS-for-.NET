@@ -311,7 +311,13 @@ namespace Aspose.Cells_FOSS
         public void DeleteColumns(int columnIndex, int totalColumns, bool updateReference)
         {
             if (columnIndex < 0) throw new CellsException("Column index must be non-negative.");
-            if (totalColumns <= 0) throw new CellsException("Column count must be positive.");
+            // «Удалить 0 столбцов» — не ошибка: клиент считает количество как
+            // 7 - число диаметров и при 8+ диаметрах получает ноль/минус.
+            // Excel в такой ситуации ничего не делает.
+            if (totalColumns <= 0)
+            {
+                return;
+            }
 
             var lastDeleted = columnIndex + totalColumns - 1;
             var model = _worksheet.Model;
