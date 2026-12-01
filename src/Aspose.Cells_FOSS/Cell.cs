@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Collections.Generic;
 using System;
 using System.Globalization;
@@ -728,6 +728,24 @@ namespace Aspose.Cells_FOSS
 
             // Allocate a record even for currently blank cells so style-only and
             // formula-ready cells can participate in later serialization.
+            //
+            // 01.12.2026: если запись идёт в пустую ячейку под уже оформленной
+            // строкой, наследуем её стиль (рамки, шрифт, числовой формат). Именно
+            // так заполняются таблицы отчёта: шапка из шаблона, а данные — вниз,
+            // в ячейки, которых в шаблоне нет. Без наследования пропадали рамки,
+            // центровка, формат 0.00 и шрифт галочек.
+            CellRecord above;
+            var aboveAddress = new Core.CellAddress(_address.RowIndex - 1, _address.ColumnIndex);
+            if (_address.RowIndex > 0 && _worksheet.Model.Cells.TryGetValue(aboveAddress, out above) && above != null)
+            {
+                var inherited = new CellRecord
+                {
+                    Style = above.Style.Clone(),
+                };
+                _worksheet.Model.Cells[_address] = inherited;
+                return inherited;
+            }
+
             var record = new CellRecord
             {
                 Style = _worksheet.Workbook.Model.DefaultStyle.Clone(),
