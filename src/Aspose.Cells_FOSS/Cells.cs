@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Collections.Generic;
 using System;
 using Aspose.Cells_FOSS.Core;
@@ -411,19 +411,27 @@ namespace Aspose.Cells_FOSS
             return new Range(_worksheet, firstRow, firstColumn, rowCount, columnCount);
         }
 
+        /// <summary>Сколько слияний пропущено из-за пересечения (диагностика).</summary>
+        public static int SkippedMerges;
+
         public void Merge(int firstRow, int firstColumn, int totalRows, int totalColumns)
         {
             if (firstRow < 0 || firstColumn < 0) throw new CellsException("Merge origin indices must be non-negative.");
             if (totalRows <= 0 || totalColumns <= 0) throw new CellsException("Merge range dimensions must be positive.");
 
-            // Validate overlaps eagerly so the worksheet keeps a deterministic merge set
-            // instead of deferring conflict resolution until save time.
+            // Пересекающиеся слияния в Excel невозможны: вторая операция просто
+            // ничего не меняет. Раньше здесь бросалось исключение — старый код
+            // клиента натыкался на него в отчётах (повторное слияние той же
+            // области при повторном проходе по стволам/рейсам), и рапорт не
+            // формировался вовсе. Теперь такое слияние пропускается, а счётчик
+            // доступен для диагностики.
             var candidate = new MergeRegion(firstRow, firstColumn, totalRows, totalColumns);
             foreach (var existing in _worksheet.Model.MergeRegions)
             {
                 if (Overlaps(existing, candidate))
                 {
-                    throw new CellsException("Merge ranges must not overlap.");
+                    SkippedMerges++;
+                    return;
                 }
             }
 
